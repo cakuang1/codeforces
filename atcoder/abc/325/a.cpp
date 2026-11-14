@@ -82,6 +82,9 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    string s,t; cin >> s >> t;
+    string res = s + " "  + "san";
 
+    cout << res;
     return 0;
 }

@@ -22,9 +22,13 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
+
+// 2 types of senseros wer
 
 
+// wd wewm winsd wbnwnw whwrw
+
+// dp[section][][]; 
 
 
 ll inv(ll base) {

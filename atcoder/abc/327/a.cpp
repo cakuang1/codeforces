@@ -82,6 +82,16 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n; 
+    string s; cin >> s;
+    set<string> c = {"ab", "ba"};
+    for (int i = 0 ; i < n - 1; i ++ ) {
+        if (c.find(s.substr(i,2)) != c.end()) {
+            cout << "Yes";
+            return 0;
+        }
+    }
 
+    cout << "No"; 
     return 0;
 }

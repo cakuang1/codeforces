@@ -22,8 +22,10 @@ ll modExp(ll base, ll power) {
 }
 
 
+// webiwet. s ssorw rw
 
-// weega ocn ss wr wer
+
+
 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.
@@ -61,10 +63,8 @@ void initFacs() {
     }
 }
 
- 
-// w
 
-// 
+//
 
 
 ll choose(ll a, ll b) {
@@ -83,3 +83,9 @@ int main() {
 
     return 0;
 }
+
+
+// wew rgi nrw pwi rwwer
+
+
+// wehw fpw werw

@@ -82,6 +82,30 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    bool pref = false;
+    bool suff = false;
 
-    return 0;
+
+    int n,m ; cin >> n >> m;
+    string s,t; cin >> s >> t;
+    
+    if (s == t.substr(0,s.size())) {
+        pref = true;
+    }
+
+    if (s == t.substr(n - s.size(), s.size())) {
+        suff = true; 
+    }
+    if (pref && suff) {
+         cout << 0;
+    } else if (pref) {
+        cout << 1;
+    } else if (suff){
+        cout << 2;
+    } else {
+        cout << 3;
+    }
+
+    
+    return 0;  
 }

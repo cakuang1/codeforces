@@ -9,35 +9,44 @@ int main() {
     cin.tie(nullptr);
 
     int N;
-    cin >> N;
+    ll X, Y;
+    cin >> N >> X >> Y;
 
-    vector<int> A(N);
-    vector<ll> L(N + 1, 0), R(N + 1, 0);
+    vector<ll> P(N - 1), T(N - 1);
 
-    for (int i = 0; i < N; i++) {
-        cin >> A[i];
-        R[A[i]]++;
+    for (int i = 0; i < N - 1; i++) {
+        cin >> P[i] >> T[i];
     }
 
-    ll ans = 0;
-    ll sum = 0; // sum of L[x] * R[x]
+    const int L = 840;
+    vector<ll> duration(L);
 
-    for (int j = 0; j < N; j++) {
-        int x = A[j];
+    // Precompute the journey duration
+    // for each possible starting remainder.
+    for (int r = 0; r < L; r++) {
+        ll t = r + X;
 
-        // Remove midpoint from the right side.
-        R[x]--;
-        sum -= L[x];
+        for (int i = 0; i < N - 1; i++) {
+            // Wait until the next departure.
+            ll wait = (P[i] - t % P[i]) % P[i];
 
-        // Count valid pairs around midpoint j.
-        ans += sum - L[x] * R[x];
+            t += wait + T[i];
+        }
 
-        // Move midpoint into the left side.
-        sum += R[x];
-        L[x]++;
+        t += Y;
+
+        duration[r] = t - r;
     }
 
-    cout << ans << '\n';
+    int Q;
+    cin >> Q;
+
+    while (Q--) {
+        ll q;
+        cin >> q;
+
+        cout << q + duration[q % L] << '\n';
+    }
 
     return 0;
 }

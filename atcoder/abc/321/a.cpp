@@ -82,6 +82,22 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    // wesdihs wrhsi weh fwriw
 
+    int n;
+    int first = n % 10;
+    n /= 10;
+
+    while (n) {
+        if (n % 10 <= first) {
+            cout << "No";
+            return 0;
+        }
+
+        first = n % 10;
+        n /= 10;
+    }
+
+    cout << "Yes" ; 
     return 0;
 }

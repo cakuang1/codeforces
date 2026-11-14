@@ -82,6 +82,15 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    string s; cin >> s; 
+     
+    for (int i = 2 ; i <= 16 ; i += 2) {
+        if (s[i] == '1')  {
+            cout << "No";
+            return 0; 
+        }
+    }
 
+    cout << "Yes";
     return 0;
 }

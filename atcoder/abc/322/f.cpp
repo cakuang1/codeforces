@@ -82,6 +82,10 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    
+    
+    // ers arsgns sisn rmr aonsiton wer
+    /w// ral ffs fpssk iwpgsi nowerks 
+    wer
     return 0;
 }

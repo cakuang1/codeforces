@@ -66,7 +66,7 @@ void initFacs() {
  
 // w
 
-// 
+// weds eiwr ewlsd ewr
 
 
 ll choose(ll a, ll b) {
@@ -82,6 +82,21 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int a,b; cin >> a >> b;
+    
 
+    ll ab = 1;
+    ll ba = 1;
+    
+    for (int i = 0 ;i < b ; i ++ ) {
+        ab *= a; 
+    }
+    for (int i = 0 ;i < a ; i ++ ) {
+        ba *= b; 
+    } 
+
+    
+    
+    cout << ab + ba;
     return 0;
 }

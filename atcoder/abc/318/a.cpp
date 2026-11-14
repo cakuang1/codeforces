@@ -22,6 +22,7 @@ ll modExp(ll base, ll power) {
 }
 
 
+// webiwet. s ssorw rw
 
 
 
@@ -63,6 +64,9 @@ void initFacs() {
 }
 
  
+// w
+
+// 
 
 
 ll choose(ll a, ll b) {
@@ -76,17 +80,21 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int n,h,x; cin >> n >> h >> x; 
+  // Uncomment if you need choose():
+    // initFacs();   we
+    
+    int n,m,p ;
+    cin >> n >> m >> p;
 
-
-    for (int i = 1; i <= n; i ++ ) {
-        int a ; cin >> a;
-
-        if (h + a >= x) {
-            cout << i;
-
-            return 0;
-        }
+    if (m > n) {
+        cout << 0;
+        return 0;
     }
+
+    int res = 1 + (n - m)/p;
+
+
+    cout << res;
+    
     return 0;
 }

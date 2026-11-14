@@ -81,7 +81,24 @@ int main() {
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
-    // initFacs();   we
+    // initFacs();   
+    int n,q; cin >> n >> q;
+    vector<pair<ll,ll>> g(n + 1);
+    
+    for (int i = 0 ;i < q; i ++ ) {
+        int a,b,d cin >  
+    }
 
+    // realtivtile rtiw w
+
+    // cycles? 
+    / wew wehorsd woo wso lwer
     return 0;
 }
+
+
+// these ware w r siisdif werwr 
+
+/ wrho werw
+
+// wwrhdo wrw wero

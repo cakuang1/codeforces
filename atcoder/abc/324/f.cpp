@@ -82,6 +82,12 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n;  cin >> n;
+    int m ; cin >> m; 
 
+    // werwn wwwin ira s w cnais slr w wrwmwew
+    
+    
+        
     return 0;
 }

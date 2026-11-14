@@ -82,6 +82,19 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n ,x ; cin >> n >> x;
+     vector<int> a(n) ;
+     for (int i = 0; i < n; i ++ ) {
+        cin >> a[i];
+     }
 
+
+     // wwtwmeo ewth wnubmers s su werw
+     
+     
+     /// wd mti sf ssn wi s we
+     /  
+     
     return 0;
 }
+

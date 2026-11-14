@@ -4,109 +4,94 @@ using namespace std;
 
 using ll = long long;
 
-const int MOD = 998244353;
-
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    ll N;
-    int A[3];
-    cin >> N >> A[0] >> A[1] >> A[2];
+    int N;
+    cin >> N;
 
-    int S = A[0] * A[1] * A[2] * 8;
+    vector<ll> X(N), L(N);
 
-    auto id = [&](int r0, int r1, int r2, int mask) {
-        return (((r0 * A[1] + r1) * A[2] + r2) * 8 + mask);
-    };
+    for (auto &x : X) cin >> x;
+    for (auto &x : L) cin >> x;
 
-    vector<int> dp(S, 0), ndp(S, 0);
-    dp[id(0, 0, 0, 0)] = 1;
+    // {coordinate, leg index, change}
+    vector<tuple<ll, int, int>> events;
 
-    // Valid bit triples with XOR = 0
-    int bits[4][3] = {
-        {0, 0, 0},
-        {0, 1, 1},
-        {1, 0, 1},
-        {1, 1, 0}
-    };
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            ll left = X[j] - L[i];
+            ll right = X[j] + L[i];
 
-    for (int pos = 59; pos >= 0; pos--) {
-        fill(ndp.begin(), ndp.end(), 0);
+            events.emplace_back(left, i, +1);
+            events.emplace_back(right + 1, i, -1);
+        }
+    }
 
-        int nbit = (N >> pos) & 1;
+    sort(events.begin(), events.end());
 
-        for (int r0 = 0; r0 < A[0]; r0++) {
-            for (int r1 = 0; r1 < A[1]; r1++) {
-                for (int r2 = 0; r2 < A[2]; r2++) {
-                    for (int mask = 0; mask < 8; mask++) {
-                        int cur = dp[id(r0, r1, r2, mask)];
-                        if (cur == 0) continue;
+    vector<int> cnt(N, 0);
 
-                        for (auto &b : bits) {
-                            int nmask = mask;
-                            bool valid = true;
+    // Number of legs whose requirements are not satisfied.
+    int bad = N;
 
-                            for (int i = 0; i < 3; i++) {
-                                if (!(mask & (1 << i))) {
-                                    if (b[i] > nbit) {
-                                        valid = false;
-                                        break;
-                                    }
-                                    if (b[i] < nbit) {
-                                        nmask |= (1 << i);
-                                    }
-                                }
-                            }
+    ll ans = 0;
+    int m = events.size();
 
-                            if (!valid) continue;
+    for (int p = 0; p < m;) {
+        ll pos = get<0>(events[p]);
 
-                            int nr0 = (r0 * 2 + b[0]) % A[0];
-                            int nr1 = (r1 * 2 + b[1]) % A[1];
-                            int nr2 = (r2 * 2 + b[2]) % A[2];
+        // Process every event at this coordinate.
+        while (p < m && get<0>(events[p]) == pos) {
+            auto [coordinate, i, delta] = events[p];
 
-                            int &v = ndp[id(nr0, nr1, nr2, nmask)];
-                            v += cur;
-                            if (v >= MOD) v -= MOD;
-                        }
-                    }
-                }
-            }
+            bool before = (cnt[i] >= i + 1);
+
+            cnt[i] += delta;
+
+            bool after = (cnt[i] >= i + 1);
+
+            if (!before && after) bad--;
+            if (before && !after) bad++;
+
+            p++;
         }
 
-        dp.swap(ndp);
+        // Counts stay constant until the next event.
+        if (p < m && bad == 0) {
+            ll nextPos = get<0>(events[p]);
+            ans += nextPos - pos;
+        }
     }
-
-    
-
-    
-    ll ans = 0;
-
-    for (int mask = 0; mask < 8; mask++) {
-        ans += dp[id(0, 0, 0, mask)];
-    }
-    ans %= MOD;
-
-    // Remove triples where at least one Xi = 0.
-    // XOR = 0 implies if one Xi = 0, the other two are equal.
-    // Therefore their common value must be divisible by lcm(Aj, Ak).
-
-    auto lcmll = [&](ll a, ll b) {
-        return a / gcd(a, b) * b;
-    };
-
-    for (int i = 0; i < 3; i++) {
-        int j = (i + 1) % 3;
-        int k = (i + 2) % 3;
-
-        ll L = lcmll(A[j], A[k]);
-        ans = (ans - N / L + MOD) % MOD;
-    }
-
-    // (0,0,0) was subtracted three times, but should be
-    // subtracted only once.
-    ans = (ans + 2) % MOD;
 
     cout << ans << '\n';
+
     return 0;
 }
+
+
+
+
+
+// werins ssse sfirsrow werwp osbl wrw
+// obefser tha wrw
+
+// werh w sf in sois nsd i fwrps ps b wer bs wewh
+
+
+//fo wr ah riwr
+
+// w sti. rw
+
+
+//wwer e. sis lsds wnw. a vc. vid wrbwetv wr
+
+
+
+
+
+
+
+// rw s we eisn eww rwa b rw gw
+/ w

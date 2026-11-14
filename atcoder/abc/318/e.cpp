@@ -2,128 +2,42 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+using ll = long long;
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int H, W;
-    cin >> H >> W;
+    int N;
+    cin >> N;
 
-    vector<string> grid(H);
-    pair<int, int> S, G;
+    vector<int> A(N);
+    vector<ll> L(N + 1, 0), R(N + 1, 0);
 
-    for (int i = 0; i < H; i++) {
-        cin >> grid[i];
-
-        for (int j = 0; j < W; j++) {
-            if (grid[i][j] == 'S') S = {i, j};
-            if (grid[i][j] == 'G') G = {i, j};
-        }
+    for (int i = 0; i < N; i++) {
+        cin >> A[i];
+        R[A[i]]++;
     }
 
-    vector<vector<bool>> unsafe(H, vector<bool>(W, false));
+    ll ans = 0;
+    ll sum = 0; // sum of L[x] * R[x]
 
-    auto isPerson = [&](char c) {
-        return c == '>' || c == '<' || c == '^' || c == 'v';
-    };
+    for (int j = 0; j < N; j++) {
+        int x = A[j];
 
-    // Left -> Right: vision from '>'
-    for (int i = 0; i < H; i++) {
-        bool watching = false;
+        // Remove midpoint from the right side.
+        R[x]--;
+        sum -= L[x];
 
-        for (int j = 0; j < W; j++) {
-            char c = grid[i][j];
+        // Count valid pairs around midpoint j.
+        ans += sum - L[x] * R[x];
 
-            if (c == '#' || isPerson(c)) {
-                watching = (c == '>');
-            } else if (watching) {
-                unsafe[i][j] = true;
-            }
-        }
+        // Move midpoint into the left side.
+        sum += R[x];
+        L[x]++;
     }
 
-    // Right -> Left: vision from '<'
-    for (int i = 0; i < H; i++) {
-        bool watching = false;
+    cout << ans << '\n';
 
-        for (int j = W - 1; j >= 0; j--) {
-            char c = grid[i][j];
-
-            if (c == '#' || isPerson(c)) {
-                watching = (c == '<');
-            } else if (watching) {
-                unsafe[i][j] = true;
-            }
-        }
-    }
-
-    // Top -> Bottom: vision from 'v'
-    for (int j = 0; j < W; j++) {
-        bool watching = false;
-
-        for (int i = 0; i < H; i++) {
-            char c = grid[i][j];
-
-            if (c == '#' || isPerson(c)) {
-                watching = (c == 'v');
-            } else if (watching) {
-                unsafe[i][j] = true;
-            }
-        }
-    }
-
-    // Bottom -> Top: vision from '^'
-    for (int j = 0; j < W; j++) {
-        bool watching = false;
-
-        for (int i = H - 1; i >= 0; i--) {
-            char c = grid[i][j];
-
-            if (c == '#' || isPerson(c)) {
-                watching = (c == '^');
-            } else if (watching) {
-                unsafe[i][j] = true;
-            }
-        }
-    }
-
-    // BFS
-    vector<vector<int>> dist(H, vector<int>(W, -1));
-    queue<pair<int, int>> q;
-
-    q.push(S);
-    dist[S.first][S.second] = 0;
-
-    int dx[] = {1, -1, 0, 0};
-    int dy[] = {0, 0, 1, -1};
-
-    while (!q.empty()) {
-        auto [x, y] = q.front();
-        q.pop();
-
-        if (make_pair(x, y) == G) {
-            cout << dist[x][y] << '\n';
-            return 0;
-        }
-
-        for (int d = 0; d < 4; d++) {
-            int nx = x + dx[d];
-            int ny = y + dy[d];
-
-            if (nx < 0 || nx >= H || ny < 0 || ny >= W)
-                continue;
-
-            if (grid[nx][ny] != '.' && grid[nx][ny] != 'G')
-                continue;
-
-            if (unsafe[nx][ny] || dist[nx][ny] != -1)
-                continue;
-
-            dist[nx][ny] = dist[x][y] + 1;
-            q.push({nx, ny});
-        }
-    }
-
-    cout << -1 << '\n';
     return 0;
 }
