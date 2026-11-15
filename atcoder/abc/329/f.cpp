@@ -82,6 +82,16 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n,q ; cin >> n >> q;
+      vector<int> c(n);
 
+      for () {
+        
+      }
+
+
+    // efficient way to merge? 
+
+      // collapsew thsi wrw 
     return 0;
 }

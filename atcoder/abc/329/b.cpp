@@ -82,6 +82,27 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n ;cin >> n ;
+    vector<int> a(n);
+
+    for (int i = 0 ;i < n; i ++ ) {
+        cin >> a[i];
+    }
+
+
+    sort(a.rbegin(), a.rend());
+
+
+    int m = a[0];
+
+    for (int i = 1 ; i <  n; i ++ ) { 
+        if (a[i] < m) {
+            cout << a[i];
+            return 0;
+        }   
+    }
+
+
 
     return 0;
 }

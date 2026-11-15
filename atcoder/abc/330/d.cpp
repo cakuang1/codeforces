@@ -22,7 +22,8 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
+
+// triagular  w wtahsp wewr
 
 
 
@@ -82,6 +83,27 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n; cin >> n;
+    vector<string>  s(n);
+    
+    
+    for (int i =0 ; i < n; i ++ ) { 
+        cin >> s[i]; 
+    }
+    
+    vector<int> rowcounts(n,0);
+    vector<int> colprefcounts(n,0);
+    vector<int> colsuffcounts(n,0);
 
+    // wrwho werowh wrco wer
+    for (int i = 0 ; i < n; i ++) {
+        for (int j = 0 ; j < n; j ++ ) {
+            if (s[i][j] == 'o') { 
+                rowcounts[i] ++; 
+            }
+         }
+    }
+        
+    
     return 0;
 }

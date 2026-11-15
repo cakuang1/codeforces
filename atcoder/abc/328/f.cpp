@@ -20,14 +20,6 @@ ll modExp(ll base, ll power) {
     }
     return result;
 }
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.
     return modExp(base, MOD - 2);
 }
@@ -64,10 +56,7 @@ void initFacs() {
 }
 
  
-// w
-
-// 
-
+    
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
@@ -83,22 +72,23 @@ int main() {
   // Uncomment if you need choose():
     // initFacs();   
     int n,q; cin >> n >> q;
-    vector<pair<ll,ll>> g(n + 1);
+    
+    
+    // wsd wer     
+    
+    // wersd wers sd rw ingsrssdweidsn werw
     
     for (int i = 0 ;i < q; i ++ ) {
-        int a,b,d cin >  
+        int a,b,d cin >> a >> b >> d;
+        
+        
+        
     }
-
-    // realtivtile rtiw w
-
-    // cycles? 
-    / wew wehorsd woo wso lwer
-    return 0;
-}
+    
+    
+    // wew wi wricnv weombinwerw
+    return 0 ;      
+} 
 
 
-// these ware w r siisdif werwr 
-
-/ wrho werw
-
-// wwrhdo wrw wero
+// whti mwrksn wer
