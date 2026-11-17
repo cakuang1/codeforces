@@ -66,9 +66,9 @@ void initFacs() {
  
 // w
 
-// 
 
-
+// wefiwes = sdisu wersod weorsd fi wrw
+ 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
 
@@ -82,6 +82,15 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+     int n , q; cin >> n >> q;
+     while (q -- )  {
+          int t; cin >> t;
+          if (t == 1) {
+                
+            // w/eeals wehsd fes sds sic kwerignwer
+          } else {
+             
+          }
+     }
     return 0;
 }

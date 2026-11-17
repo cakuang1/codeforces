@@ -22,9 +22,8 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
-
-
+    
+/ wehso gs wer s nower
 
 
 ll inv(ll base) {

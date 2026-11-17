@@ -22,8 +22,6 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
-
 
 
 
@@ -82,6 +80,26 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n ; cin >> n; 
+    int m ; cin >> m;
+    vector<int> a(n);
+    vector<vector<int>> g(n + 1);
+    
 
+    for (int i = 0 ; i < m ; i ++) {
+        int a ,b ;cin >> a >> b;
+        g[a].push_back(b);
+        g[b].push_back(a);
+    }
+
+// werwes wers ewinw sd o stisio nwerw
+
+    // wywou s ars uss se. qrsl vl ujw w
+    
+
+    // wego wsd woerwm xss weor. wer
+    w w
+    //sd wer
+    // all pssh werw
     return 0;
 }

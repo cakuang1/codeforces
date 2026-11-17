@@ -82,6 +82,9 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    string s;
+    cin >> s; 
+    s[s.size() - 1] = '4';
+    cout << s;
     return 0;
 }

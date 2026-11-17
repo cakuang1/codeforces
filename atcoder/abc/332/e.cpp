@@ -82,6 +82,7 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+     int n,d ; cin >> n >> d;
+    
     return 0;
 }

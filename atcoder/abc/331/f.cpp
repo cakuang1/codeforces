@@ -82,6 +82,26 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n; 
+    
+    int q; cin >> q;
+    vector<char> s(n);
+    
+    
+    for (int i = 0 ; i < n; i ++ ) {
+        cin >> s[i];
+    }
 
+
+    /// 
+
+    while (q -- ) {
+        int type; cin >> type;
+        
+    }
     return 0;
-}
+}   
+
+
+// rolling hash problem 
+

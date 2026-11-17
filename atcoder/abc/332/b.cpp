@@ -83,5 +83,31 @@ int main() {
   // Uncomment if you need choose():
     // initFacs();   we
 
+
+    int k,g,m; cin >> k >> g >> m ;
+    
+
+    int glass = 0;
+    int mug = 0;
+
+    for (int i = 0 ;i < k ; i ++) {
+        if (glass == g) {
+            glass = 0; 
+        } else if (mug == 0 ) {
+            mug = m;
+        } else {  
+
+            int newglass = max(glass + mug,g);
+
+
+            mug -= (newglass - glass);
+            
+
+            glass = newglass;
+        }
+
+    }
+
+    cout << glass << ' ' << mug; 
     return 0;
 }

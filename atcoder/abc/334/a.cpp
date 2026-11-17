@@ -82,6 +82,11 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+     int b,g ; cin >> b >> g;
+    if (b > g) {
+        cout << "Bat"; 
+    } else {
+        cout << "Glove";
+    }
     return 0;
 }

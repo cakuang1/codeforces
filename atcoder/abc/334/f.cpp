@@ -2,86 +2,64 @@
 using namespace std;
 
 using ll = long long;
-
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
-
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
-    }
-
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
-    }
-}
-
- 
-// w
-
-// 
-
-
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
+using ld = long double;
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int N, K;
+    cin >> N >> K;
 
+    ll sx, sy;
+    cin >> sx >> sy;
+
+    vector<ll> x(N + 1), y(N + 1);
+
+    for (int i = 1; i <= N; i++) {
+        cin >> x[i] >> y[i];
+    }
+
+    auto dist = [](ll x1, ll y1, ll x2, ll y2) -> ld {
+        ld dx = (ld)x1 - x2;
+        ld dy = (ld)y1 - y2;
+        return sqrtl(dx * dx + dy * dy);
+    };
+
+    vector<ld> d(N + 1), pref(N + 1, 0);
+
+    for (int i = 1; i <= N; i++) {
+        d[i] = dist(sx, sy, x[i], y[i]);
+
+        if (i > 1) {
+            pref[i] = pref[i - 1]
+                    + dist(x[i - 1], y[i - 1], x[i], y[i]);
+        }
+    }
+
+    // wecange shiw erw
+    // 
+    vector<ld> dp(N + 1, 0);
+    vector<ld> val(N + 1, 0);
+
+    deque<int> dq;
+
+    for (int i = 1; i <= N; i++) {
+        val[i] = dp[i - 1] + d[i] - pref[i];
+
+        while (!dq.empty() && val[dq.back()] >= val[i]) {
+            dq.pop_back();
+        }
+
+        dq.push_back(i);
+
+        while (!dq.empty() && dq.front() < i - K + 1) {
+            dq.pop_front();
+        }
+
+        dp[i] = pref[i] + d[i] + val[dq.front()];
+    }
+
+    cout << fixed << setprecision(15) << dp[N] << '\n';
     return 0;
 }

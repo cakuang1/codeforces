@@ -76,12 +76,47 @@ ll choose(ll a, ll b) {
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
 
+
+// wrmissgin e sst si nS fet tsdarsd w
+
+// weer xp wes nenu wer
+
+// E[]
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
     // initFacs();   we
+    
+    
+    // operations to increase by 1 ? 
+     int n,m ;cin >> n >>m ;
+     vector<ll> a(m);
 
-    return 0;
+     for (int i = 0 ; i < m; i ++ ) {
+        cin >> a[i]; 
+     }
+
+    
+     // wewtmsdim wnubmsrs fsusmr wer
+    
+    
+     // for some subset
+
+
+
+     //  T is ntwhe unbmser do sdrn s wew
+
+     / 
+     // icnreas teh sum wer
+
+    
+     /// werw how wms sutbs fwrhso fweriwhis wer
+    
+     // werssp ew isn bmser s jsmweprwf
+     
+     return 0;
+
 }

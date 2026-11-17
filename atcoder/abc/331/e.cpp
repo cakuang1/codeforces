@@ -82,6 +82,45 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n,m ,l;cin >> n >> m >> l;
+    vector<int> a(n + 1);
+    vector<pair<int,int>> b(m + 1);
 
+    for (int i = 1 ; i <= n; i ++) cin >> a[i];
+    for (int i = 1 ; i <= m ; i ++) {
+        
+
+        b[i].first = i;
+        cin >> b[i].second; 
+    }
+
+
+    sort(b.rbegin(), b.rend());
+
+    
+    
+
+
+    // need b sorted  with indices 
+
+
+    // werstires banensd idicser we
+    vector<vector<set>> ind(n + 1);
+    
+    for (int i = 0 ; i < l ; i ++) {  
+        int x,y ; cin >> x >> y ;
+        ind[x].add(y);
+    }
+    ll res = 0 ; 
+    for (int i = 1; i <= n; i ++ ) {
+        for (int j = 1 ; j <= m ; j ++ ) {
+            if (ind[i].find(b[j].first) ==  ind.end()){ 
+                res = max(res,a[i] + b[j].second);
+                break;
+            }
+        }
+    }
+
+    cout << res; 
     return 0;
-}
+}  

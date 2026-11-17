@@ -82,6 +82,19 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n,s,k ;cin >> n >> s >> k;
+    int res = 0; 
 
-    return 0;
+     for (int i = 0; i < n; i ++ ) {
+        int p,q ; cin >> p >> q;
+     
+
+        res += p * q;
+        if (p * q >= s) {
+            res += k;
+        }
+     }
+
+     cout << res;
+     return 0;
 }
