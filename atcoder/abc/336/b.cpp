@@ -82,6 +82,17 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n ; cin >> n;
+    
+    int count = 0;
+    
 
-    return 0;
+    while (n & 1 == 0) {
+        count ++; 
+        n /= 2; 
+    }
+
+    cout << count ;
+    
+    return 0;  
 }

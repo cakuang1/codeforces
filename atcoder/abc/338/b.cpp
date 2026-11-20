@@ -82,6 +82,29 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    vector<int> count(26,0);
 
+    string s; cin >> s;
+    
+    
+    for (char c : s) { 
+        count[c - 'a'] ++; 
+    }
+
+
+    int mcount = 0;
+    
+    char res;
+    for (int i = 0 ;i < 26; i ++ ) {
+        if (count[i] > mcount) {
+            mcount = count[i];
+            res = 'a' + i;
+        }
+    } 
+
+    
+    cout << res;
+    
+    
     return 0;
 }

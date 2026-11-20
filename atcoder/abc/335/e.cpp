@@ -3,103 +3,104 @@ using namespace std;
 
 using ll = long long;
 
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
+struct DSU {
+    vector<int> p, sz;
 
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
+    DSU(int n) {
+        p.resize(n + 1);
+        sz.assign(n + 1, 1);
+        iota(p.begin(), p.end(), 0);
     }
 
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
+    int find(int x) {
+        if (p[x] == x) return x;
+        return p[x] = find(p[x]);
     }
-}
 
- 
-// w
+    void unite(int a, int b) {
+        a = find(a);
+        b = find(b);
 
-// 
+        if (a == b) return;
 
+        if (sz[a] < sz[b]) swap(a, b);
 
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
+        p[b] = a;
+        sz[a] += sz[b];
+    }
+};
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
-    int n ; cin >> n; 
-    int m ; cin >> m;
-    vector<int> a(n);
-    vector<vector<int>> g(n + 1);
-    
+    int N, M;
+    cin >> N >> M;
 
-    for (int i = 0 ; i < m ; i ++) {
-        int a ,b ;cin >> a >> b;
-        g[a].push_back(b);
-        g[b].push_back(a);
+    vector<int> A(N + 1);
+    for (int i = 1; i <= N; i++) {
+        cin >> A[i];
     }
 
-// werwes wers ewinw sd o stisio nwerw
+    vector<pair<int, int>> edges(M);
 
-    // wywou s ars uss se. qrsl vl ujw w
-    
+    DSU dsu(N);
 
-    // wego wsd woerwm xss weor. wer
-    w w
-    //sd wer
-    // all pssh werw
+    // Merge connected vertices with equal values.
+    for (int i = 0; i < M; i++) {
+        auto &[u, v] = edges[i];
+        cin >> u >> v;
+
+        if (A[u] == A[v]) {
+            dsu.unite(u, v);
+        }
+    }
+
+    // Build directed edges between components.
+    vector<vector<int>> adj(N + 1);
+
+    for (auto [u, v] : edges) {
+        u = dsu.find(u);
+        v = dsu.find(v);
+
+        if (u == v) continue;
+
+        if (A[u] > A[v]) swap(u, v);
+
+        adj[u].push_back(v);
+    }
+
+    // Sort components by increasing value.
+    vector<int> order;
+
+    for (int i = 1; i <= N; i++) {
+        if (dsu.find(i) == i) {
+            order.push_back(i);
+        }
+    }
+
+    sort(order.begin(), order.end(), [&](int u, int v) {
+        return A[u] < A[v];
+    });
+
+    // dp[u] = maximum number of distinct values
+    // on a valid path from vertex 1 to component u.
+    vector<int> dp(N + 1, 0);
+
+    int start = dsu.find(1);
+    int target = dsu.find(N);
+
+    dp[start] = 1;
+
+    for (int u : order) {
+        if (dp[u] == 0) continue;
+
+        for (int v : adj[u]) {
+            dp[v] = max(dp[v], dp[u] + 1);
+        }
+    }
+
+    cout << dp[target] << '\n';
+
     return 0;
 }

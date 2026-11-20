@@ -21,9 +21,8 @@ ll modExp(ll base, ll power) {
     return result;
 }
 
-
-// webiwet. s ssorw rw
-
+ 
+//  wso eo ewrw
 
 
 

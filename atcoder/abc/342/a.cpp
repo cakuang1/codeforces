@@ -82,6 +82,22 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    string s;cin >> s;
+    
+    vector<int> c(26, 0);
+    
+    for (int i = 0 ; i < s.size(); i ++) {
+        c[s[i] - 'a']++;
+    }
 
+for (int i = 0; i < (int)s.size(); i++) {
+    if (c[s[i] - 'a'] == 1) {
+        cout << i + 1 << '\n';
+        return 0;
+    }
+}
     return 0;
 }
+
+
+// wwnod hwierhs iwe

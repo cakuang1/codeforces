@@ -82,6 +82,39 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+    vector<int> q(n), a(n), b(n); 
 
+    for (int i = 0 ; i < n; i ++ ) {
+        cin >> q[i]; 
+    }
+
+    for (int i = 0 ; i < n; i ++ ) {
+        cin >> a[i]; 
+    }
+
+    for (int i = 0 ; i < n; i ++ ) {
+        cin >> b[i]; 
+    } 
+
+    int res = 0 ;
+    for (int i = 0 ; i < n; i ++) { 
+        int less = min(a[i],b[i]);
+    
+
+
+        res += q[i]/less ; 
+
+    } 
+
+
+    
+    
+    // wer wowh osu sdewirw
+
+
+    
+
+    cout << res;
     return 0;
 }

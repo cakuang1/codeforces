@@ -82,6 +82,9 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    int n ; cin >> n;
+    
+    string res = "L" + string('o',n) + "ng";  
+    cout << res; 
     return 0;
 }

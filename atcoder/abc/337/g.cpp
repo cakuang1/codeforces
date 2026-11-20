@@ -82,6 +82,20 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n;
+    cin >> n;
+    
 
-    return 0;
+    vector<vector<int>> g(n + 1);
+
+    for (int i = 0 ;i < n - 1; i ++ ) { 
+        cin >> 
+    }
+    
+    
+    
+    // wethwers ower wercin wr
+    //  visinshwte
+    
+        return 0;
 }

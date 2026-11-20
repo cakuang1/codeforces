@@ -82,6 +82,30 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+    
 
+    vector<int> p(n + 1);
+    
+    for (int i = 1 ;i <=  n; i ++ ) {
+        int a ; cin >> a;
+        p[a] = i;
+    }
+
+    
+
+    int q ; cin >> q;
+    
+
+    while (q--) {
+        int a,b; cin >> a >> b; 
+        if (p[a] > p[b]) {
+            cout << a;
+        } else {
+            cout << b; 
+        }
+
+        cout << endl;
+    }
     return 0;
 }

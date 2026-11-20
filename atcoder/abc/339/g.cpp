@@ -3,85 +3,111 @@ using namespace std;
 
 using ll = long long;
 
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
+struct MergeSortTree {
+    int n;
+    vector<vector<ll>> tree;
+    vector<vector<ll>> pref;
 
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
+    MergeSortTree(const vector<ll>& a) {
+        n = (int)a.size();
+        tree.resize(4 * n);
+        pref.resize(4 * n);
 
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
+        build(1, 0, n - 1, a);
     }
 
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
+    void build(int node, int l, int r, const vector<ll>& a) {
+        if (l == r) {
+            tree[node] = {a[l]};
+        } else {
+            int mid = (l + r) / 2;
+
+            build(node * 2, l, mid, a);
+            build(node * 2 + 1, mid + 1, r, a);
+
+            auto& L = tree[node * 2];
+            auto& R = tree[node * 2 + 1];
+
+            // Merge two sorted child arrays.
+            merge(
+                L.begin(), L.end(),
+                R.begin(), R.end(),
+                back_inserter(tree[node])
+            );
+        }
+
+        // Prefix sums of the sorted array.
+        pref[node].resize(tree[node].size() + 1, 0);
+
+        for (int i = 0; i < (int)tree[node].size(); i++) {
+            pref[node][i + 1] = pref[node][i] + tree[node][i];
+        }
     }
-}
 
- 
-// w
+    // Sum of elements <= x within indices [ql, qr].
+    ll query(int node, int l, int r,
+             int ql, int qr, ll x) {
 
-// 
+        // No overlap.
+        if (r < ql || qr < l) {
+            return 0;
+        }
 
+        // Fully contained interval.
+        if (ql <= l && r <= qr) {
+            int k = upper_bound(
+                tree[node].begin(),
+                tree[node].end(),
+                x
+            ) - tree[node].begin();
 
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
+            return pref[node][k];
+        }
 
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
+        // Partial overlap.
+        int mid = (l + r) / 2;
+
+        return query(node * 2, l, mid, ql, qr, x)
+             + query(node * 2 + 1, mid + 1, r, ql, qr, x);
+    }
+
+    ll query(int l, int r, ll x) {
+        return query(1, 0, n - 1, l, r, x);
+    }
+};
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int N;
+    cin >> N;
+
+    vector<ll> A(N);
+    for (auto& x : A) cin >> x;
+
+    MergeSortTree seg(A);
+
+    int Q;
+    cin >> Q;
+
+    ll prev = 0;
+
+    while (Q--) {
+        ll alpha, beta, gamma;
+        cin >> alpha >> beta >> gamma;
+
+        // Decrypt using the previous answer.
+        int L = (alpha ^ prev) - 1;
+        int R = (beta ^ prev) - 1;
+        ll X = gamma ^ prev;
+
+        ll ans = seg.query(L, R, X);
+
+        cout << ans << '\n';
+
+        prev = ans;
+    }
 
     return 0;
 }
