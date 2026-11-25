@@ -22,8 +22,8 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
-
+// wwes wermsd wrw mibmse ofsm owr
+/ 
 
 
 
@@ -64,10 +64,11 @@ void initFacs() {
 }
 
  
-// w
 
-// 
 
+// wdwemtiw n adksf werd wr
+
+//werho ower woerwo 
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
@@ -76,12 +77,24 @@ ll choose(ll a, ll b) {
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
 
+
+// wgrelsd wrs oews weps whwoi wer
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+    // wew rho wer
+    int n, m, k ; cin >> n >> m >> k;
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    if (k % 2 == 1) {
+        cout << "No";
+        return;
+    }
+    
+    // wersingsi ewr
 
+    for (itn i) { 
+        
+         }    
     return 0;
 }

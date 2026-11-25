@@ -3,85 +3,62 @@ using namespace std;
 
 using ll = long long;
 
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
-
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
-    }
-
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
-    }
-}
-
- 
-// w
-
-// 
-
-
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
-
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int a, b;
+    ll C;
+    cin >> a >> b >> C;
+
+    int p = __builtin_popcountll(C);
+
+    int x2 = a - b + p;
+    int y2 = b - a + p;
+    int z2 = a + b - p;
+
+    if (x2 < 0 || y2 < 0 || z2 < 0 ||
+        x2 % 2 || y2 % 2 || z2 % 2) {
+        cout << -1 << '\n';
+        return 0;
+    }
+
+    int x = x2 / 2;
+    int y = y2 / 2;
+    int z = z2 / 2;
+
+    if (z > 60 - p) {
+        cout << -1 << '\n';
+        return 0;
+    }
+
+    ll X = 0, Y = 0;
+
+    for (int i = 0; i < 60; i++) {
+        ll bit = 1LL << i;
+
+        if (C & bit) {
+            if (x > 0) {
+                X |= bit;
+                x--;
+            } else {
+                Y |= bit;
+                y--;
+            }
+        } else {
+            if (z > 0) {
+                X |= bit;
+                Y |= bit;
+                z--;
+            }
+        }
+    }
+
+    cout << X << " " << Y << '\n';
 
     return 0;
-}
+} 
+// werdo ws ewsu wpso siasi neisene sls eths wers uewtw
+// wremeo sd bu wer
+
+// wetienral erwhe ntsis ersl ersmo werd we

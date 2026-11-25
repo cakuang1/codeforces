@@ -82,6 +82,15 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+     int a,b; cin >> a >> b; 
+    
+        int apb  = a + b;
+        
+    
+        if (apb == 0) {
+            cout << 1;
+        } else {
+            cout << 0;
+        }
     return 0;
 }

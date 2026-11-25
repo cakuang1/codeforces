@@ -63,10 +63,9 @@ void initFacs() {
     }
 }
 
- 
-// w
 
-// 
+// caluatlses ss fwes wer we
+
 
 
 ll choose(ll a, ll b) {
@@ -82,6 +81,21 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    
+    
 
+    // wewd sf wers we hwerw
+    
+    // wrm werw
+    
+    // w
+
+    // wrw msx emrsisesiwnngin weerw
+    
+    // wew r ewd fw ni 
+
+    // [x > ];
+
+    
     return 0;
 }

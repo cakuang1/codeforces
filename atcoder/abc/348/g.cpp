@@ -1,4 +1,4 @@
-#include <bits/stdc++.h>
+ #include <bits/stdc++.h>
 using namespace std;
 
 using ll = long long;
@@ -62,11 +62,16 @@ void initFacs() {
         facInvs[i - 1] = mul(facInvs[i], i);
     }
 }
-
  
-// w
 
-// 
+
+// werhso ww werw
+
+
+// wrso werw rw ak weriwns wehw wb feiwnw wprwihw sifns laidnf werw ds weirhso anowr w
+
+
+// as yh uweroc nweitn wtwo we
 
 
 ll choose(ll a, ll b) {

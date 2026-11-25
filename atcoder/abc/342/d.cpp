@@ -82,10 +82,18 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
-    
-    
     
 
+    
+    
+    
+    // werwho wrsd weriw ewr
+
+
+    // wsm whwo sose dp werwrpoblwmerw
+    // wwsoss ithss
+    
+     
+    
     return 0;
 }

@@ -82,6 +82,14 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n ,k  ; cin >> n >> k;
+    
 
+    for (int i = 0 ; i < n; i ++ ) {
+        int a ; cin >> a; 
+        if(a % k == 0) {
+            cout << a/k + ' '; 
+        }
+    }
     return 0;
 }

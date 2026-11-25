@@ -81,7 +81,22 @@ int main() {
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
-    // initFacs();   we
+    // initFacs ();   we 
 
+    string s; cin >> s;
+    set<string> x; 
+    
+    int n = s.size();
+    for (int i = 0 ; i < n; i ++) {
+        string w; 
+        for (int j = i ;  j < n; j ++) {
+             w += s[j]; 
+
+            x.insert(w);
+        }
+    }
+
+        
+    cout << x.size();  
     return 0;
 }

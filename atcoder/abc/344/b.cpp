@@ -82,6 +82,20 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    vector<int> store;
+    
+    
+    while (true) {
+        int c; cin >> c;
+        store.push_back(c);
+        if (c == 0 ) {
+            break; 
+        } 
+    }
 
+
+    for (int i = store.size() - 1 ; i >= 0 ; i --) {
+         cout  << store[i] << endl;
+    }
     return 0;
 }

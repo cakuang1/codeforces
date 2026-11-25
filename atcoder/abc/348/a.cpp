@@ -82,6 +82,14 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    int n; cin >> n;
+    
+    for (int i = 1 ; i < n; i ++) [
+        if (i % 3 == 0) {
+            cout << 'x';
+        }else {
+            cout << 'o'
+        }
+    ]
     return 0;
 }

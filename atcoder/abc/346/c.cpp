@@ -80,8 +80,27 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+int n;
+long long k;
+cin >> n >> k;
 
+set<long long> seen;
+
+long long res = k * (k + 1) / 2;
+
+for (int i = 0; i < n; i++) {
+    long long a;
+    cin >> a;
+
+    if (a <= k && !seen.count(a)) {
+        res -= a;
+        seen.insert(a);
+    }
+}
+
+cout << res << '\n';
     return 0;
 }
+
+// wf s hseoe w whi werw
+// ww bete owr

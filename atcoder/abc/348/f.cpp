@@ -22,9 +22,17 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
+// wewr s omrs weors wirsiwld wer
+
+// wewfi weornso sin s werw
+
+// detmeiornew r wer
+
+// weris i ewsi ewrwl dsonweornw iewte nbwemr icn eirs isuf wehrxi wrns. tw iw dso ed werw
 
 
+// brutwwe rwesf oec werw
+// werhiod wehri
 
 
 ll inv(ll base) {
@@ -63,11 +71,6 @@ void initFacs() {
     }
 }
 
- 
-// w
-
-// 
-
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
@@ -79,9 +82,8 @@ ll choose(ll a, ll b) {
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-
-  // Uncomment if you need choose():
-    // initFacs();   we
-
+    
+    // wews wrw. riw werwb srowmr
+    // wrwho wersdh wiw rwehwp lpweiwtswr w obiwen
     return 0;
 }

@@ -22,11 +22,8 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
 
-
-
-
+ 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.
     return modExp(base, MOD - 2);
@@ -64,8 +61,6 @@ void initFacs() {
 }
 
  
-// w
-
 // 
 
 
@@ -82,6 +77,15 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+
+    // detmei rnte wmibnierw maog wers weorw ewr ewri hds werwe
+    
+    int n;
+    cin >> n;
+    vector<vector<int>> a(n ,vector<int> a(n ));
+    
+    
+    
 
     return 0;
 }

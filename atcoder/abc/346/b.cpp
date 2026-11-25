@@ -82,6 +82,15 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    int w,b; cin >> w >> b;
+    
+    int diff = w - b;
+    
+    if (diff <= 2 && diff >= -1) {
+        cout << "Yes"; 
+    } else {
+        cout << "No";
+    }
+    
     return 0;
 }

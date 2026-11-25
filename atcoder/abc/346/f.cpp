@@ -82,6 +82,34 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    ll n; cin >> n;
+    string s,t ; cin >> s >> t;
+    
 
+    
+
+    // werhso weorsdl erws iwrhw 
+    
+    // abcabcabc
+    
+
+    
+    // how manny weroccurens osthsessf isrletter 
+
+    
+    // let  x be the k;
+    
+
+    // binary search 
+    // first second third 
+    
+    // first x occurenes werw
+    
+
+    
+
+    // aa
+    
     return 0;
 }
+

@@ -81,7 +81,26 @@ int main() {
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
-    // initFacs();   we
+    // initFacs();   
+    int n,q; cin >> n >> q;
+    vector<int> a(q);
+    
 
+    set<int> holes;
+     
+
+    for (int i = 0 ; i < q; i ++ )  {
+        int x  ; cin >> x;
+            
+        
+        if (holes.count(x)) {
+            holes.erase(x);
+        } else { 
+            holes.insert(x);
+        }
+    }
+ 
+
+    cout << n - holes.size(); 
     return 0;
 }

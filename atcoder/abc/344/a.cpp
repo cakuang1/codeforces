@@ -82,6 +82,16 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    string s; cin >> s;
+    bool seen = false;
+    for (char c : s) {
+        if (c == '|') {
+            seen = !seen;
+        } else if (!seen) {
+            cout << c;
+        } 
+    }
 
+    
     return 0;
 }

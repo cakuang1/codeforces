@@ -1,87 +1,92 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-using ll = long long;
+int N, H, W;
+vector<int> A, B;
+bool board[10][10];
+bool used[7];
 
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
+bool dfs() {
+    int x = -1, y = -1;
 
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
+    // Find the first empty cell
+    for (int i = 0; i < H; i++) {
+        for (int j = 0; j < W; j++) {
+            if (!board[i][j]) {
+                x = i;
+                y = j;
+                break;
+            }
+        }
+        if (x != -1) break;
     }
 
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
+    // Entire board is covered
+    if (x == -1) return true;
+
+    // Try every unused tile
+    for (int i = 0; i < N; i++) {
+        if (used[i]) continue;
+
+        // Try both orientations
+        for (int rot = 0; rot < 2; rot++) {
+            int h = (rot == 0 ? A[i] : B[i]);
+            int w = (rot == 0 ? B[i] : A[i]);
+
+            if (x + h > H || y + w > W) continue;
+
+            bool valid = true;
+
+            // Check whether the tile fits
+            for (int r = x; r < x + h; r++) {
+                for (int c = y; c < y + w; c++) {
+                    if (board[r][c]) {
+                        valid = false;
+                    }
+                }
+            }
+
+            if (!valid) continue;
+
+            // Place the tile
+            for (int r = x; r < x + h; r++) {
+                for (int c = y; c < y + w; c++) {
+                    board[r][c] = true;
+                }
+            }
+
+            used[i] = true;
+
+            if (dfs()) return true;
+
+            // Backtrack
+            used[i] = false;
+
+            for (int r = x; r < x + h; r++) {
+                for (int c = y; c < y + w; c++) {
+                    board[r][c] = false;
+                }
+            }
+        }
     }
-}
 
- 
-// w
-
-// 
-
-
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
+    return false;
 }
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    cin >> N >> H >> W;
+
+    A.resize(N);
+    B.resize(N);
+
+    for (int i = 0; i < N; i++) {
+        cin >> A[i] >> B[i];
+    }
+
+    cout << (dfs() ? "Yes" : "No") << '\n';
 
     return 0;
 }
