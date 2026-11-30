@@ -82,6 +82,26 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int h; cin >> h;
+    
 
+    int curr = 0;
+    
+    
+    int d = 0; 
+
+    while (true) {
+        curr += (1 << d);
+
+        if (curr > h) {
+            break; 
+        }
+
+        d ++; 
+    }
+
+    cout << d; 
+
+    // werhwo wor wre
     return 0;
 }

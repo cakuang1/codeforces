@@ -82,6 +82,16 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
 
+    int res = 0;
+    for (int i = 0 ;i < n; i ++) {
+        string s;  cin >> s; 
+        if (s == "Takahashi") {
+            res++ ;
+        }
+    }
+
+    cout << res;
     return 0;
 }

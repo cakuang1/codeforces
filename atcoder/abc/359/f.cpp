@@ -22,9 +22,6 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
-
-
 
 
 ll inv(ll base) {
@@ -82,6 +79,12 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+
+
+    // wrsd wj wrw w
+    
+    // wo rsofsinf sthsi ewr
+    // wesom sor ifo tinativ teee w
 
     return 0;
 }

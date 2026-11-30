@@ -64,9 +64,8 @@ void initFacs() {
 }
 
  
-// w
 
-// 
+
 
 
 ll choose(ll a, ll b) {
@@ -82,6 +81,22 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n,l,r;
+    cin >> n >> l >> r;
+    vector<int> a(n + 1);
 
+    for (int i = 1; i <= n; i ++){
+        a[i] = i; 
+    }
+
+    
+     
+    reverse(a.begin() + l , a.begin() + r + 1);
+    
+    
+
+    for (int i = 1; i <= n; i ++ ) {
+        cout << a[i] <<  ' ';
+    } 
     return 0;
 }

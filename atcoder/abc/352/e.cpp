@@ -22,7 +22,7 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
+
 
 
 
@@ -76,12 +76,28 @@ ll choose(ll a, ll b) {
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
 
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-
-  // Uncomment if you need choose():
+    
+    // wrers ews ws ews ou owr
     // initFacs();   we
-
+    int n;
+    cin >> n;
+    int m; cin >> m;
+    for (int i = 0 ;i < m ; i ++) {
+         int k,c; cin >> k >> c; 
+        
+                
+         for (int i = 0 ; i <  k ; i ++) { 
+            
+         }
+    }
+    
     return 0;
 }
+
+
+
+ 

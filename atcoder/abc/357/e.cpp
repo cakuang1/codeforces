@@ -21,11 +21,9 @@ ll modExp(ll base, ll power) {
     return result;
 }
 
+// wrhfows wrw sfsits usmwr
 
-// webiwet. s ssorw rw
-
-
-
+// werho wrw hri wrs wwsi wrw
 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.

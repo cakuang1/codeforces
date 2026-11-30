@@ -76,12 +76,43 @@ ll choose(ll a, ll b) {
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
 
+
+// wws pwir werw pis werspdf sin iwec werw
+
+// 
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n;
 
+    cin >> n;
+    
+
+    vector<ll> arr(n);
+
+    for (int i = 0 ;i < n; i ++ ) {
+        cin >> arr[i];
+    }
+    
+    
+    /w rwsfn ser
+    
+
+    ll res = 0;
+    
+    
+    // wer ewr wef ewsf hwi w
+
+
+    // wenfsupssi nsd osns ewirm eww/ 
+    for (int i = 1 ; i < n; i ++) {
+        res = add(res, arr[i] * i) ;
+    }
+    
+    
     return 0;
 }

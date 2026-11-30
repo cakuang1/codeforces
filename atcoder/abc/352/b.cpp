@@ -82,6 +82,20 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    string s,t; cin >> s >> t;
+    
+    int n = s.size(); 
+    int m = t.size(); 
+    int p = 0;
+    for (int i = 0 ;i < m ; i ++ ) {
+        if (t[i] == s[p ]) {
+            p ++; 
+            cout << i + 1 << ' ';
 
+            if (p == n) {
+                break; 
+            }
+        }
+    }
     return 0;
 }

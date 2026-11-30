@@ -82,6 +82,28 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
 
+    int  t = 0;
+    vector<pair<int,int>> p(n);
+    for (int i = 0 ;i < n; i ++) {
+        int a , b; cin >> a >> b; 
+        p[i].first = a; 
+        p[i].second = b; 
+        t += b;
+    }
+
+    
+    sort(p.begin(),p.end());
+        
+    t = t % n;
+    
+
+    cout << p[t].first; 
+
+    // west weirn mser w
+    // wros hsufs isn sfls es werwods werw
+    
+        
     return 0;
 }

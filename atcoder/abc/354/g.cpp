@@ -82,6 +82,18 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+    vector<string> s(n);
+    vector<int> a(n);
 
+    for (int i = 0 ; i < n; i ++) {
+         cin << s[i];
+    }
+    
+    for (int i = 0 ; i < n; i ++ ) {
+        cin << a[i];
+    }   
+    
+    //werwhsss wrin wsm insdi wir
     return 0;
 }

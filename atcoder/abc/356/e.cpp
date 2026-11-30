@@ -22,7 +22,8 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
+
+
 
 
 
@@ -63,10 +64,8 @@ void initFacs() {
     }
 }
 
- 
-// w
 
-// 
+/wrwh
 
 
 ll choose(ll a, ll b) {
@@ -82,6 +81,18 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+    int m ; w
+    vector<int> a(n);
+    for (int i = 0 ;i < n; i ++ ) {
+        cin >> a[i];
+    }  
+    
+    
 
+    // we
+    
+    
     return 0;
+
 }

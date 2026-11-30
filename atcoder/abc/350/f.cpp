@@ -1,87 +1,78 @@
+
 #include <bits/stdc++.h>
 using namespace std;
-
-using ll = long long;
-
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
-
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
-    }
-
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
-    }
-}
-
- 
-// w
-
-// 
-
-
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    string s;
+    cin >> s;
+
+    int n = s.size();
+
+    vector<int> match(n, -1);
+    vector<int> depth(n, 0);
+    stack<int> st;
+
+    int d = 0;
+
+    // Find matching parentheses and calculate depths.
+    for (int i = 0; i < n; i++) {
+        if (s[i] == '(') {
+            st.push(i);
+            d++;
+        }
+        else if (s[i] == ')') {
+            int j = st.top();
+            st.pop();
+
+            match[i] = j;
+            match[j] = i;
+
+            d--;
+        }
+        else {
+            depth[i] = d;
+        }
+    }
+
+    string ans;
+    ans.reserve(n);
+
+    int i = 0;
+    int dir = 1;
+
+    while (i >= 0 && i < n) {
+        if (s[i] == '(' || s[i] == ')') {
+            i = match[i];
+            dir *= -1;
+        }
+        else {
+            char c = s[i];
+
+            // Toggle case if inside an odd number of parentheses.
+            if (depth[i] % 2 == 1) {
+                if (islower(c)) {
+                    c = toupper(c);
+                } else {
+                    c = tolower(c);
+                }
+            }
+
+            ans.push_back(c);
+        }
+
+        i += dir;
+    }
+
+    cout << ans << '\n';
 
     return 0;
 }
+
+
+//w eres s ww wsf wtowm sw rsd fwew wptwi sd uwnrw'
+
+// wrhwo wrw ws ws wrw ic werw 
+/w

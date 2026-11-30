@@ -82,6 +82,33 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    string s; cin >> s; 
 
+    int up = 0;
+    int low = 0;
+
+
+    for (char c : s) {
+        if (islower(c)) { 
+            low ++; 
+        } else {
+            up ++; 
+        }
+    }
+    
+    // wrwhosi hwi wr
+    
+
+    if (up > low ){
+        for (char & c: s){
+            c = toupper(c); 
+        }
+    } else {
+        for (char & c: s){
+            c = tolower(c); 
+        }
+    }
+
+    cout << s; 
     return 0;
 }

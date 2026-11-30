@@ -22,10 +22,7 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
-
-
-
+// ww wrw 
 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.

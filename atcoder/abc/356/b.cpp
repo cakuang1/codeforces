@@ -82,6 +82,27 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n, m; cin >> n >> m;
+    vector<int> a(m);
+    
+    for (int i = 0 ; i < m;  i ++ ) {
+        cin >> a[i];
+    }
+    
+    for (int i = 0 ;i < n; i ++ ) {
+        for (int j = 0 ; j < m ; j ++ ) {
+            int k; cin >> k; 
+            a[i] -=  k;
+        }
+    }
+    
+    for (int i = 0 ; i < m; i ++) {
+         if (a[i] > 0) {
+            cout << "No";
+            return 0; 
+         }
+    }
 
+    cout << "Yes"; 
     return 0;
 }

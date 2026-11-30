@@ -82,6 +82,18 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    
+    
+    int n,x,y,z ; cin >> n >> x >> y >> z; 
+    
+    int upper = max(x,y);    
+    int  lower = min(x,y);    
+
+    if (z >= lower && z <= upper) {
+        cout << "Yes";
+    } else {
+         cout << "No"; 
+    }
 
     return 0;
-}
+} 

@@ -76,12 +76,42 @@ ll choose(ll a, ll b) {
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
 
+
+// wec owntw nsishwirsd wr
+
+//w rwh wmtns wesh iww wersd slewrw
+
+
+
+
+// werhwo ewrhds wrs wrhi wr
+
+/ w
+
+
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n ; cin >> n;
+     int f; cin >> f;
+    
 
-    return 0;
+     for (int i = 2 ; i <=n ; i ++) {
+        int a ; cin >> a;
+
+        if (a > f) {
+            cout << i;
+            return 0; 
+        }
+    }
+
+
+    cout << -1; 
+     return 0;
 }
+
+// wewkr s ock wer

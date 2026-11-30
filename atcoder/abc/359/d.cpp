@@ -82,6 +82,23 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     
+    // wdwetnih wrwprios wurso weirwr
+    
+    // needs to get over the wall first
 
+    int n; cin >> n;
+    vector<int> a(n);
+
+    for (int i = 0 ; i < n; i ++ ) {
+        cin >> a[i]; 
+    }
+    
+    
+
+    // simlaritweo eis wrhwo wr
+    
+    
+    // werhwrws hwilw
     return 0;
 }

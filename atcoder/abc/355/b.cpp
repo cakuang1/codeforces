@@ -82,6 +82,41 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n , m ; cin >> n >> m;
+    
+    
+    vector<int> a(n);
+    vector<int> b(m);
 
+
+    for (int i = 0; i < n; i ++ ) {
+        cin >> a[i]; 
+    }
+
+    for (int i = 0 ; i < m ; i ++) {
+        cin >> b[i];  
+    } 
+
+    vector<pair<int,int>> ab;
+    
+    for (int i = 0 ; i < n; i ++){
+        ab.push_back({a[i],0});
+    }
+
+    for (int i = 0 ; i < m ; i ++ ) {
+        ab.push_back({b[i], 1});
+    }
+
+    sort(ab.begin(),ab.end());
+
+    for (int i = 1 ;i < ab.size() ; ab ++)  {
+        if (ab[i].second == ab.[i - 1].second) {
+            cout << "Yes";
+            return 0; 
+        }
+    }
+
+    cout << "No";
+    
     return 0;
 }

@@ -82,6 +82,12 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int a,b; 
 
-    return 0;
+    if (a != b) {
+        cout << 6 - a - b;
+    } else {
+        cout << -1; 
+    }
+    return 0; 
 }

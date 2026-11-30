@@ -18,15 +18,12 @@ ll modExp(ll base, ll power) {
         base = base * base % MOD;
         power >>= 1;
     }
-    return result;
+    return result;  
 }
 
+// wwersd weins wrifn wr s winsl sisn in wiw winsd wer
 
-// webiwet. s ssorw rw
-
-
-
-
+// wernow welgon ew s wirw withwf iwner
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.
     return modExp(base, MOD - 2);

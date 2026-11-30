@@ -82,6 +82,25 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n,h; cin >> n >> h; 
+    
 
+    int res = 0 ;
+
+    for (int i = 0 ;i < n; i ++) {
+        int a; cin >> a;
+        
+        if (a <= h) {
+            res ++;
+            h -= a;
+        } else {
+            break;
+        }
+    }
+    cout << res;
     return 0;
 }
+
+
+
+/ 
