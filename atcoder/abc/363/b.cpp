@@ -82,6 +82,23 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n,t,p ; cin >> n >> t >> p;
+    
 
-    return 0;
+    vector<int> l(n);
+
+    for (int i = 0; i < n; i ++  ) {
+        cin >> l[i];
+    }
+
+    sort(l.rbegin(),l.rend());
+
+
+    int diff = max(0,t - l[p - 1]);
+
+    cout << diff; 
+
+
+    // wewrhwodos wesd weurw
+     return 0;
 }

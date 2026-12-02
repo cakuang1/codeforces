@@ -82,6 +82,20 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n,k,x ; cin >> n >> k >> x;
+    
+    
+    // werho weirh
+    for (int i = 1 ; i <=  n; i ++ ) {
+        int a ; cin >> a;
+        
+        cout << a << ' '; 
 
+        if (i == k) {
+            cout << x << ' '; 
+        }
+    }
+
+        
     return 0;
 }

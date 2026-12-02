@@ -82,6 +82,12 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int r; cin >> r;
 
+    
+    int rem = r % 100;
+    
+
+    cout << 100 - rem;
     return 0;
 }

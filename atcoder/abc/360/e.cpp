@@ -82,6 +82,29 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    ll n,k;
+
+        
+    cin >> n >> k;
+    
+
+    // determine 
+
+    // lok at ral stsslrsp rw
+    
+    // wwtwo s wer
+    
+
+    // k = 0 
+
+    //w  wrwhso wes webrw rw
+
+    // after 1? 
+    // E = (1 * p(1)) + ... +
+
+    // webyw sisswrw s wd weh h we
+    
+    // E[1] * p(1)  + ...... E[]
 
     return 0;
 }

@@ -82,6 +82,21 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int r,g,b; cin >> r >> g >> b;
+    
 
-    return 0;
+    string s ;
+
+    cin >> s;
+
+    if (s == "Red") { 
+        cout << cin(g,b);
+    } else if (s == "Green") {
+        cout << cin(r,b);
+        
+    } else { 
+        cout << cin(g,r);
+        
+    }
+    return 0; 
 }

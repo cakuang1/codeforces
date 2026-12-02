@@ -63,10 +63,9 @@ void initFacs() {
     }
 }
 
- 
-// w
 
-// 
+// weotu si wrndso wer
+
 
 
 ll choose(ll a, ll b) {
@@ -82,6 +81,8 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    int n;cin >>n;
+    
+    // wrwhoewr
     return 0;
 }

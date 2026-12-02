@@ -82,6 +82,6 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    int x,y;
     return 0;
 }

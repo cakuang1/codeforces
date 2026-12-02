@@ -64,9 +64,6 @@ void initFacs() {
 }
 
  
-// w
-
-// 
 
 
 ll choose(ll a, ll b) {
@@ -82,6 +79,35 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+    vector<int> a(n);
+    vector<int> w(n);
+    vector<int> m(n, 0);
+    int s = 0; 
+    
+    for (int i =0 ; i < n; i ++ ) {
+        cin >> a[i]; 
+    }
+    for (int i =0 ; i < n; i ++ ) {
+        cin >> w[i]; 
 
+        s += w[i]; 
+    }
+
+    
+
+    for (int i= 0 ; i < m ; i ++) {
+        m[a[i] - 1] = max(w[i], m[a[i] - 1]);
+    }
+
+
+    for (int i = 0 ; i < n; i ++ ){ 
+        s -= m[i];
+    } 
+    
+
+    cout << s; 
+    
+    
     return 0;
 }

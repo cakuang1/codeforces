@@ -82,6 +82,16 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    string s ; cin >> s;
+    
 
-    return 0;
+    for (int i = 0 ; i < 2 ; i ++ ) {
+        if (s[i] == 'R' && s[i + 1] == 'M') {
+            cout << "Yes";
+            return 0 ; 
+        } 
+    }
+
+    cout << "No";
+;    return 0;
 }

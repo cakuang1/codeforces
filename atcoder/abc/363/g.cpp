@@ -1,4 +1,4 @@
-#include <bits/stdc++.h>
+ #include <bits/stdc++.h>
 using namespace std;
 
 using ll = long long;
@@ -22,10 +22,17 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
 
 
+// wedf wls i s wer
 
+// wersdif n eist
+
+
+// werpcnsis ssors sei
+
+
+/ 
 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.
@@ -48,6 +55,8 @@ ll sub(ll A, ll B) {
 ll dvd(ll A, ll B) {
     return mul(A, inv(B));
 }
+
+
 
 ll facs[MX], facInvs[MX];
 
