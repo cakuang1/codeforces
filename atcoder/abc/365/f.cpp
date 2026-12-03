@@ -22,8 +22,10 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
+ 
+// werlamrpo sreb wrhsi hwerw
 
+// wedsetrmiehr wesid newrsoi nwierw
 
 
 

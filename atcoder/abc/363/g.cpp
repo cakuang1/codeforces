@@ -24,15 +24,7 @@ ll modExp(ll base, ll power) {
 
 
 
-// wedf wls i s wer
 
-// wersdif n eist
-
-
-// werpcnsis ssors sei
-
-
-/ 
 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.

@@ -82,6 +82,11 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+     int y; cin >> y;
+    
     return 0;
 }
+
+
+
+

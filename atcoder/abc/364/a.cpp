@@ -82,6 +82,21 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n;
+     cin >> n;
+    string prev = "";     
+     for (int i = 0 ;i < n; i ++) {
+        string s;cin >> s;
+        
+        if (s == "sweet" && prev == "sweet") {
+            cout << "No";
 
+            return 0; 
+        }
+
+        prev = s; 
+     }
+
+     cout << "Yes";
     return 0;
 }
