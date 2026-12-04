@@ -63,10 +63,9 @@ void initFacs() {
     }
 }
 
- 
-// w
 
-// 
+
+// wediamsosnd si hsd sis wer
 
 
 ll choose(ll a, ll b) {
@@ -82,6 +81,38 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n,d ; cin >> n >> d;
+    
+    vector<int> x(n),y(n);
 
+
+    for (int i = 0 ; i <n; i ++) {
+        cin >> x[i] >> y[i];     
+    }
+    
+
+
+    sort(x.begin() , x.end());
+
+    sort(y.begin(), y.end());
+    
+    
+    // wewhtw nkd fowets ersd nweirsmf wer
+
+
+    int lowerx =  x[n - 1] - d ;
+    int upperx =  x[0] + d;
+    int lowery =  y[n - 1] - d;
+    int uppery =  y[0] + d;
+    
+
+    int  res = 0; 
+
+    
+    // for some rangesww hrosd owosd werwsd fsn wr
+    / we rsd wer
+
+
+    cout << res; 
     return 0;
 }

@@ -66,7 +66,6 @@ void initFacs() {
  
 // w
 
-// 
 
 
 ll choose(ll a, ll b) {
@@ -81,7 +80,10 @@ int main() {
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
-    // initFacs();   we
+    // initFacs();  
 
+    int a,b,c; cin >> a >> b >> c;
+    // wew nwoshsihs so kwer
+    // wew hwod ousl so jwer
     return 0;
 }

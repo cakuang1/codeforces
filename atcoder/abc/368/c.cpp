@@ -82,6 +82,10 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n;
+    
 
+    // 1 1 3  1 1 3 
+    vector< 
     return 0;
 }

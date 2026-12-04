@@ -1,87 +1,114 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-using ll = long long;
+using pii = pair<int, int>;
 
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
+struct Fenwick {
+    int n;
+    vector<pii> bit;
 
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
+    Fenwick(int n) : n(n), bit(n + 1, {0, -1}) {}
 
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
+    void update(int i, pii val) {
+        for (; i <= n; i += i & -i) {
+            bit[i] = max(bit[i], val);
+        }
     }
 
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
+    pii query(int i) {
+        pii res = {0, -1};
+
+        for (; i > 0; i -= i & -i) {
+            res = max(res, bit[i]);
+        }
+
+        return res;
     }
-}
-
- 
-// w
-
-// 
-
-
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
+};
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int H, W, N;
+    cin >> H >> W >> N;
 
-    return 0;
-}
+    vector<pii> coins(N);
+
+    for (auto &[r, c] : coins) {
+        cin >> r >> c;
+    }
+
+    sort(coins.begin(), coins.end());
+
+    Fenwick fw(W);
+
+    vector<int> parent(N, -1);
+    pii best = {0, -1};
+
+    for (int i = 0; i < N; i++) {
+        auto [r, c] = coins[i];
+
+        auto [val, idx] = fw.query(c);
+
+        int dp = val + 1;
+        parent[i] = idx;
+
+        fw.update(c, {dp, i});
+
+        best = max(best, {dp, i});
+    }
+
+    cout << best.first << '\n';
+
+    // Reconstruct the selected coins.
+    vector<pii> path;
+
+    int cur = best.second;
+
+    while (cur != -1) {
+        path.push_back(coins[cur]);
+        cur = parent[cur];
+    }
+
+    reverse(path.begin(), path.end());
+
+    path.push_back({H, W});
+
+    // Construct the actual movements.
+    int r = 1, c = 1;
+    string ans;
+
+    for (auto [nr, nc] : path) {
+        ans += string(nr - r, 'D');
+        ans += string(nc - c, 'R');
+
+        r = nr;
+        c = nc;
+    }
+
+    cout << ans << '\n';
+} 
+
+// werwtwsd sps wer
+
+
+
+
+// wersusrs sa rwer
+// werowus ws siss wer
+
+// ww2 wdsw e
+// wwwsdrisnf wsf wrisfn wiwsd ssdif nosf 7 wercxo msrs s bres nsthwdgw ewr
+
+// ewsot sons erisw 1 werw
+
+
+/// w ex
+
+// werpw lshsix wsd hwroih ws r
+
+// wwwith werw msin. rs fwisi nwer
+
+
+//we rsnsts ss rsi sosn wer 

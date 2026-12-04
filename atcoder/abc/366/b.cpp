@@ -82,6 +82,27 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n; cin >> n; 
 
+     vector<string> a(n);
+
+     for (int i = 0 ; i < n; i ++ ) cin >> a[i];
+    
+     // weaxm wiers slseins wohsi s itns werw
+     
+
+     int m = 0 ;
+
+
+     for (int i =0 ; i < n; i ++) {
+        m = max(m , s[i].size());
+     }
+
+     // wewewoos sih wir
+     for (int i = 0; i < m ; i ++) { 
+        
+     }
+
+     // wewwgrisd hweirwh ew
     return 0;
 }

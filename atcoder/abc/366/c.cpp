@@ -82,6 +82,28 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int q ; cin >> q;
+    
+    
+    map<int,int> m; 
+    while (q --) {
+        int t ;cin >> t;
+    
+        int a; 
+        if (t == 1 ) {
+            cin >> a; 
 
+            m[a] ++;
+
+        } else if (t == 2) {
+            cin >> a;
+            m[a] --;
+            if (m[a] == 0) { 
+                m.remove(a);
+            }
+        } else {
+            cout << m.size(); 
+        }
+    }
     return 0;
 }

@@ -22,13 +22,7 @@ ll modExp(ll base, ll power) {
 }
 
 
- 
-// werlamrpo sreb wrhsi hwerw
-
-// wedsetrmiehr wesid newrsoi nwierw
-
-
-
+// wer=f wirhsi weri
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.
     return modExp(base, MOD - 2);
@@ -87,3 +81,10 @@ int main() {
 
     return 0;
 }
+
+
+// wfwe a sofdsl uwersm wi
+
+// weeww tsouf ss sd iwesin ewwhsif nweirsndf wer
+
+// wew wehrodso fwerwe werifnal wpl weropwmer   

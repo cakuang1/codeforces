@@ -82,6 +82,18 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    
+    int a,b; cin >> a >> b;
+    
+    
+    /// wee dofw ewrww er
+    if (abs(a - b) % 2 == 0) {
+        cout << 4;    
+    } else {
+        cout << 6;
+    }
+    
+    
 
     return 0;
 }

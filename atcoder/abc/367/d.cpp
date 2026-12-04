@@ -82,6 +82,17 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n,m ; cin >> n >> m;
+     vector<int> a(n);
 
-    return 0;
+     for (int i = 0 ; i < n;i ++) {
+        cin >> a[i]; 
+     }
+    
+     // crosses ? 
+
+     // forward or does some loop ?w
+
+     // wrhwo odufslsf ssi hwer
+     return 0;
 }

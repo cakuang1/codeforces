@@ -82,6 +82,27 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n,k; cin >> n >> k; 
+    deque<int> deq;
+
+    for (int i = 0 ;i < n; i ++ ) {
+        int a; cin >> a; 
+
+        deq.push_back(a); 
+    }
+
+    
+
+    for (int i = 0; i < k ;i ++) {
+        int x = deq.pop_back();
+        deq.push_front(x);
+    } 
+    while (deq.empty() == false) {
+        int x  = deq.pop_front();
+        cout << x << ' '; 
+    }
+
+
 
     return 0;
 }

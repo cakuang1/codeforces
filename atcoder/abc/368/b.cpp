@@ -82,6 +82,35 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+    vector<int> a(n);
 
+    for (int i = 0 ;i < n; i ++ ) {
+        cin >> a[i]; 
+    }
+
+    sort(a.rbegin() , a.rend());
+
+    
+    // wewrhwo sodu werow ir
+    int m = a[0];
+
+
+    int rest = 0;
+
+
+    for (int i = 1; i < n i ++ ) {
+        rest += a[i];
+    }
+
+
+    if (rest <= m ) { 
+        cout << rest; 
+    } else {
+        
+        cout << (m + rest)/2;
+    }
+
+    
     return 0;
 }

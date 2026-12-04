@@ -1,4 +1,3 @@
-#include <bits/stdc++.h>
 using namespace std;
 
 using ll = long long;
@@ -21,11 +20,7 @@ ll modExp(ll base, ll power) {
     return result;
 }
 
-
-// webiwet. s ssorw rw
-
-
-
+// weewewnf wn
 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.

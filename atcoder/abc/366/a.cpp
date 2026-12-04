@@ -82,6 +82,16 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n ; cin >> n;
+    int t,a ;cin >> t >> a; 
+    
 
+    int left = n - t - a;
+    int diff  = abs(t - a);
+    if (left > diff) {
+        cout << "No";
+    } else [
+        cout << "Yes"; 
+    ]
     return 0;
 }

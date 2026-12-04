@@ -64,11 +64,10 @@ void initFacs() {
 }
 
  
-// w
+// wfr dslrns alsoi nw wsd vlaus w
 
-// 
-
-
+// werosvsigne eursssi fs ss fwefs fisdf 12 
+// werown owrsh iwr
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
 
@@ -82,6 +81,24 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n ; cin >> n;
+    int m ; cin >> m;
+    
 
+ 
+    vector<int> a(n);
+    vector<int> b(n);
+    vector<int> d(n + 1, 0);
+
+    for (int i = 0 ; i < n; i ++) {
+        cin >> a[i] >> b[i];
+    }
+
+    for (int i = 0 ; i < n; i ++ ) {
+        d[a[i]] ++;
+        d[b[i]] ++;
+    }
+     
+    // werhwer sdhsod sltsou asisng werwhisdf wbi wer
     return 0;
 }

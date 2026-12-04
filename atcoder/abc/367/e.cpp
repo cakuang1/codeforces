@@ -75,6 +75,10 @@ ll choose(ll a, ll b) {
     // Requires a < MX and initFacs() called beforehand.
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
+ 
+
+// wetwd fsis s sibs s asfhis wiernw
+/
 
 int main() {
     ios::sync_with_stdio(false);
@@ -82,6 +86,21 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n,k; cin >> n >> k;
+    
 
+    // cycless?
+     vector<int> x(n);
+     vector<int> y(n);
+
+     for (int i 0 ;i <n; i ++ ) { 
+         cin >> x[i]; 
+     }
+
+     for (int i = 0 ;i < n; i ++) { 
+        cin >> y[i];
+     }
+
+     // wewhw oodu sih wier
     return 0;
 }

@@ -82,6 +82,32 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n,k; cin >> n >> k;
+    
 
+    vector<int> a(n);
+    vector<int> b(n);
+
+     
+    for (int i = 0; i < n; i ++ ) {
+        cin >> a[i] >> b[i];
+    }
+
+    // wew heworosdu slsh weor h wed ihrwirw
+
+    //  C(Ax + B) + D = CAx + CB + D;
+    //  A(Cx + D) + B = ACx + AD + B; 
+
+    
+
+    // dominating lines ? 
+
+
+    // clearly pwerwo rwesnt wotsreaodr wethe mwerw
+    
+
+    
+    // wes sf is pss jwfs fwrhsd fwsi ss wirsd w/we  wr
+    // jwersi fwnris fwiersdf werws wr
     return 0;
 }
