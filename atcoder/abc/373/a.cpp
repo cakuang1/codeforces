@@ -83,5 +83,14 @@ int main() {
   // Uncomment if you need choose():
     // initFacs();   we
 
+    int res = 0; 
+    for (int i = 1; i <= 12 ; i++  ) {
+        string s; cin >> s;
+        if (s.size() == 1) {
+            res ++; 
+        }
+    }
+
+    cout << res; 
     return 0;
 }

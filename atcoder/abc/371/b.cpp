@@ -82,6 +82,22 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n, m; cin >> n >> m;
+    set<int> s;
+    for (int i = 0 ;  i < m ; i ++) {
+        int a; cin >> a;
+        char c; cin >> c;
+        
+        // wew hos oeursdf hwrs wrsi hwer
+        if (c == 'F' || s.contains(a)) cout << "No";
+
+
+        cout << "Yes";
+        s.insert(a); 
+
+    }
+
+
 
     return 0;
 }

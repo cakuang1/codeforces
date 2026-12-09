@@ -20,12 +20,14 @@ ll modExp(ll base, ll power) {
     }
     return result;
 }
+ 
 
 
-// webiwet. s ssorw rw
+// moves are predictable 
 
-
-
+// detemermine  
+// wesh oiwr
+// dp[n][]
 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.

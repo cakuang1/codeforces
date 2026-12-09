@@ -63,12 +63,9 @@ void initFacs() {
     }
 }
 
- 
+
+// wew wfsi ewr isdi gwrsv ogins wers
 // w
-
-// 
-
-
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
 
@@ -81,7 +78,11 @@ int main() {
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
-    // initFacs();   we
+    // initFacs();  
+    
+    
+    // wersi wrisnssfp osn woer
 
-    return 0;
+        return 0;
 }
+

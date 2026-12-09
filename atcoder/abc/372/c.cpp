@@ -80,8 +80,46 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int n, q;
+    cin >> n >> q;
+
+    string s;
+    cin >> s;
+
+    auto check = [&](int i) -> int {
+        if (i < 0 || i + 2 >= n) return 0;
+
+        return s[i] == 'A' &&
+               s[i + 1] == 'B' &&
+               s[i + 2] == 'C';
+    };
+
+    int count = 0;
+
+    for (int i = 0; i + 2 < n; i++) {
+        count += check(i);
+    }
+
+    while (q--) {
+        int x;
+        char c;
+        cin >> x >> c;
+        --x;
+
+        // Remove old occurrences
+        for (int i = x - 2; i <= x; i++) {
+            count -= check(i);
+        }
+
+        s[x] = c;
+
+        // Add new occurrences
+        for (int i = x - 2; i <= x; i++) {
+            count += check(i);
+        }
+
+        cout << count << '\n';
+    }
 
     return 0;
 }

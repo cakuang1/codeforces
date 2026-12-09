@@ -1,87 +1,57 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-using ll = long long;
+using Point = pair<double, double>;
 
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
-
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
-    }
-
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
-    }
-}
-
- 
-// w
-
-// 
-
-
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
+double dist(Point a, Point b) {
+    return hypot(a.first - b.first, a.second - b.second);
 }
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int N, S, T;
+    cin >> N >> S >> T;
 
-    return 0;
+    vector<array<Point, 2>> seg(N);
+
+    double drawTime = 0;
+
+    for (int i = 0; i < N; i++) {
+        cin >> seg[i][0].first >> seg[i][0].second;
+        cin >> seg[i][1].first >> seg[i][1].second;
+
+        drawTime += dist(seg[i][0], seg[i][1]) / T;
+    }
+
+    vector<int> perm(N);
+    iota(perm.begin(), perm.end(), 0);
+
+    double ans = 1e18;
+
+    do {
+        for (int mask = 0; mask < (1 << N); mask++) {
+            Point cur = {0, 0};
+            double time = drawTime;
+
+            for (int i : perm) {
+                int dir = (mask >> i) & 1;
+
+                Point start = seg[i][dir];
+                Point end = seg[i][dir ^ 1];
+
+                time += dist(cur, start) / S;
+
+                cur = end;
+            }
+
+            ans = min(ans, time);
+        }
+    } while (next_permutation(perm.begin(), perm.end()));
+
+    cout << fixed << setprecision(15) << ans << '\n';
 }
+
+
+// werwhwoh

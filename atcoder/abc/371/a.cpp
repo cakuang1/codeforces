@@ -82,6 +82,9 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+        
+    // grap ww wr wrpsoblwer
 
+    char  
     return 0;
 }

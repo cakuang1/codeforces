@@ -1,4 +1,3 @@
-#include <bits/stdc++.h>
 using namespace std;
 
 using ll = long long;
@@ -22,10 +21,11 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
 
+// wef. werw ewsih rs ewr
 
-
+// wvwer hsof wrws srbsdg bwerw wrw
+//w 
 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.
@@ -82,6 +82,9 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+    
 
+    // rwtou s iewrs ws nwsk fnwi n ewrd fsisns kwr
     return 0;
 }

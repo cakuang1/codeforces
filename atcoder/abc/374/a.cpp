@@ -82,6 +82,13 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    string s;
+     cin >> s;
+     int n = s.size(); 
+    if (s.substr(n - 3) == "san") {
+        cout << "Yes";
+    } else {
+        cout << "No";
+    }
     return 0;
 }

@@ -62,11 +62,9 @@ void initFacs() {
         facInvs[i - 1] = mul(facInvs[i], i);
     }
 }
-
  
-// w
-
-// 
+// wrho wr wer
+ 
 
 
 ll choose(ll a, ll b) {
@@ -82,6 +80,18 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    
+    int n, k ; cin >> n >> k;
+    vector<int> a(n);
 
+    for (int i = 0 ;i < n; i ++ ) {
+        cin >> a[i]; 
+    }
+    // some sort ofbinaty werach wer
+
+     
+
+
+    
     return 0;
 }

@@ -1,87 +1,75 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-using ll = long long;
+struct DSU {
+    vector<int> par, sz;
+    vector<vector<int>> top;
 
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
+    DSU(int n) : par(n + 1), sz(n + 1, 1), top(n + 1) {
+        iota(par.begin(), par.end(), 0);
 
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
+        for (int i = 1; i <= n; i++) {
+            top[i].push_back(i);
+        }
     }
 
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
+    int find(int x) {
+        if (par[x] == x) return x;
+        return par[x] = find(par[x]);
     }
-}
 
- 
-// w
+    void unite(int u, int v) {
+        u = find(u);
+        v = find(v);
 
-// 
+        if (u == v) return;
 
+        if (sz[u] < sz[v]) swap(u, v);
 
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
+        par[v] = u;
+        sz[u] += sz[v];
 
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
+        vector<int> merged;
+
+        merge(top[u].begin(), top[u].end(),
+              top[v].begin(), top[v].end(),
+              back_inserter(merged),
+              greater<int>());
+
+        if (merged.size() > 10) {
+            merged.resize(10);
+        }
+
+        top[u] = move(merged);
+        top[v].clear();
+    }
+
+    int query(int v, int k) {
+        v = find(v);
+
+        if (top[v].size() < k) return -1;
+
+        return top[v][k - 1];
+    }
+};
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int n, q;
+    cin >> n >> q;
 
-    return 0;
+    DSU dsu(n);
+
+    while (q--) {
+        int t, a, b;
+        cin >> t >> a >> b;
+
+        if (t == 1) {
+            dsu.unite(a, b);
+        } else {
+            cout << dsu.query(a, b) << '\n';
+        }
+    }
 }

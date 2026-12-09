@@ -1,4 +1,4 @@
-#include <bits/stdc++.h>
+ #include <bits/stdc++.h>
 using namespace std;
 
 using ll = long long;
@@ -20,10 +20,6 @@ ll modExp(ll base, ll power) {
     }
     return result;
 }
-
-
-// webiwet. s ssorw rw
-
 
 
 
@@ -74,14 +70,39 @@ ll choose(ll a, ll b) {
 
     // Requires a < MX and initFacs() called beforehand.
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
+} 
 
+struct Edge {
+    int v,w;
+}
+// werw hfwsdh w
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; 
+    int m;
+    cin >> n >> m;
 
+    vector<Edge> g(n + 1);
+    
+    // werywu rares lsexci nwt wramstos wr
+
+    // ww
+    for (int i = 0; i <m ; i ++ ) {
+        int a,b,c; cin >> a >> b >> c;
+        g[a].push_back({b,c}); 
+    }
+
+    
+
+    /// wwwsd esn rsio nww
+    
+    // wcycles w
+    // w werwe
+    
+    
     return 0;
 }

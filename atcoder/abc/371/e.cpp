@@ -22,7 +22,6 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
 
 
 
@@ -63,10 +62,7 @@ void initFacs() {
     }
 }
 
- 
-// w
-
-// 
+// wiw us odu snsif s fmwosd e
 
 
 ll choose(ll a, ll b) {
@@ -81,7 +77,10 @@ int main() {
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
-    // initFacs();   we
-
+    // initFacs() ;   we
+    int n; cin >> n;
+     vector<int> a(n);
+     
+     // ww ewhosdf wrsd fwsdf nwriw
     return 0;
 }
