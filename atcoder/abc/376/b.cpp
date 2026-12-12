@@ -22,7 +22,6 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
 
 
 
@@ -63,11 +62,6 @@ void initFacs() {
     }
 }
 
- 
-// w
-
-// 
-
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
@@ -82,6 +76,7 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    
+    // wwwer w
     return 0;
 }

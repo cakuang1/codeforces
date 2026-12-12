@@ -82,6 +82,16 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+    string s;cin >> s;
+        
+    int res = 0; 
+    for (int i = 0 ;i < n - 2 ; i ++) { 
+        if (s[i] == '.' && s[i + 2] == '.' && s[i + 1] == '#') { 
+            res ++; 
+        }
+    }
 
+    cout << res;
     return 0;
 }

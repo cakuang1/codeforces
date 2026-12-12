@@ -82,6 +82,21 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n;
+    cin >> n;
+    
+    vector<int> counts(10);
+    
+    
+    while (n) {
+        counts[n % 10] ++;
+        n /= 10; 
+    }
 
+    if (counts[1] == 1 && counts[2] == 2 && counts[3] == 3) {
+        cout << "Yes"; 
+    } else {
+        cout << "No"; 
+    }
     return 0;
 }

@@ -79,9 +79,50 @@ ll choose(ll a, ll b) {
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-
+    // werpwe o oso sidfniihrew
   // Uncomment if you need choose():
     // initFacs();   we
+     int n,m; cin >> n >> m;
 
+     vector<int> a(n);
+    map<int,int> m;
+
+     for (int i = 0 ;i < n;  i ++) {
+        cin >> a[i];
+
+        if (!m.contains(a[i])) {
+            m[a[i]] = i; 
+        }
+     } 
+    vector<pair<int,int>> b(m);
+
+    for (int i =0 ; i < m ; i ++  ) { 
+        cin >> b[i].first;
+        b[i].second = i; 
+    }
+     
+
+    sort(b.begin().b.end());
+
+    vector<int> res(m,-1);
+    int front = -1; 
+    for (int i = 0 ;i < m ; i ++ )  {
+        
+
+        int v = b[i].first;
+        
+
+        if (m.contains(v)) {
+            front = m[v];
+        }
+
+        res[b[i].second] = front;
+     }
+
+
+     
+     for (int i = 0 ; i < m ; i ++ ) { 
+        cin >> res[i]; 
+     }
     return 0;
 }

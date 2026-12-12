@@ -81,7 +81,22 @@ int main() {
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
-    // initFacs();   we
+    // initFacs();  
+    string s; cin >> s;
+    
+    
+    int n = s.size(); 
+    
+    vector<int> seen;
+    for (int i = 0 ;i < n; i ++ ) {
+        if (s[i] == '|') { 
+            seen.push_back(i);
+        }
+    }
 
+    for (int i = 1 ;i < seen.size() ; i ++) {
+        cout << seen[i] - seen[i - 1] - 1 << ' ';         
+    }
+    
     return 0;
 }

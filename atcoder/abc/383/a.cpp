@@ -82,6 +82,31 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n; cin >> n; 
 
+
+    vector<int> t(n),v(n);
+
+    for (int i =0 ; i < n; i ++) { 
+        cin >> t[i] >> v[i]; 
+    }
+    
+    int water = v[0];
+    
+
+    for (int i = 1 ;i < n; i ++ ) {
+        water = max(0, water - (t[i] - t[i - 1]) ); 
+
+
+        water += v[i]; 
+
+        
+    }
+
+    // werhweoo fwroisdifh wo
+
+
+    cout << water;
+    // widsnf wetwm osjof as werosf issfs nusms fnower
     return 0;
 }

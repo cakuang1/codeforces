@@ -64,9 +64,6 @@ void initFacs() {
 }
 
  
-// w
-
-// 
 
 
 ll choose(ll a, ll b) {
@@ -82,6 +79,17 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+    long double prevx = 0;
+    long double prevy = 0; 
+    long double res = 0; 
+    for (int i = 0 ;i < n; i ++ ) { 
+         int a,b; cin >> a >> b; 
 
+        long double in = (a - prevx) *  (a - prevx) + (b - prevy) * (b - prevy); 
+         res +=  sqrt(in);
+    }
+
+    cout << res; 
     return 0;
 }

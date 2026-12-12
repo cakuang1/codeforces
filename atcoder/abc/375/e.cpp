@@ -22,10 +22,10 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
 
+// erish ss shis wuerds fw
 
-
+// w
 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.
@@ -82,6 +82,40 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
 
+    vector<int> a(n);
+    vector<int> b(n);
+    for (int i = 0 ; i < n; i ++ ) { 
+        cin >> a[i] >> b[i]; 
+    }
+    
+    // werosh wwmr kwns wer
+    int s = 0;
+    
+
+    for (int i = 0 ;i < n; i ++) {
+        s += b[i]; 
+    }
+    
+    
+    // are tehs susms. wrwerowk wr 
+    if (s % 3 != 0) {
+        cout << -1; 
+        return 0; 
+    }
+    int s1 = 0;
+    int s2 = 0;
+    int s3 = 0;
+    
+    // wew i nwsnu rsf wrosh w
+    for () {
+        
+    }
+    vector<int> dp(1500);
+
+
+    
+    
     return 0;
 }

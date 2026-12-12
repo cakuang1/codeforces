@@ -66,8 +66,12 @@ void initFacs() {
  
 // w
 
-// 
 
+// wdobules werwv wetwim sd ew
+
+
+ 
+// wrosu s isnxn si hosf ewhr
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
@@ -79,9 +83,17 @@ ll choose(ll a, ll b) {
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+    
+    
+    // length doubles every time 
+     
+     
+    // wersm sls s ss o ewsf ew fsf ewrsdf ewis ewr
+    
+     int n , k; cin >> n >> k; 
 
-  // Uncomment if you need choose():
-    // initFacs();   we
-
+         
+      string s; cin >> s; 
+    
     return 0;
 }

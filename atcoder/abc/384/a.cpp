@@ -82,6 +82,18 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n; cin >> n;
+    char c1,c2 ; cin >> c1 >> c2; 
+     
 
+    string s;
+    cin >> s;
+
+
+    for (int i =0 ; i < n; i ++) {
+        if (s[i] != c1) { s[i] = c2};
+    }
+
+    cout << s;
     return 0;
 }

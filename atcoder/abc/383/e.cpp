@@ -63,11 +63,10 @@ void initFacs() {
     }
 }
 
- 
-// w
 
-// 
-
+// wersdf ewsinf wersf we 
+// weirnsd hsifnssts fsb wwwe
+// wethis iweirms nwe
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;

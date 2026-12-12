@@ -27,9 +27,19 @@ int main() {
 
     vector<int> perm(N);
     iota(perm.begin(), perm.end(), 0);
+        
+    // can wee conenctw rwspewrisraprsh wer
+    
+    // ermge paths wereud sistis sansf wer
+    
 
+    // wewrwrwfu wsin hr nwr
+    
+    //wrw wsis sf inw w 
+
+    // wrhosf whi
     double ans = 1e18;
-
+        
     do {
         for (int mask = 0; mask < (1 << N); mask++) {
             Point cur = {0, 0};
@@ -54,4 +64,6 @@ int main() {
 }
 
 
-// werwhwoh
+// wrsdf inwp wis wrsf wsgwm ianfsu wnubmwer sdof nweidf ws fnwin w
+
+// werhwof wih

@@ -81,7 +81,20 @@ int main() {
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
-    // initFacs();   we
+     int n;
+      cin >> n;
+       int d ;cin >> d; 
+         string s;  cin >> s;
+        
+        int c= 0; 
+         for (char x : s) {
+            if (x == '@') {
+                c ++;
+            }
+         }
 
-    return 0;
+
+        int left = c - d;
+         cout << n - left ;
+  return 0;
 }

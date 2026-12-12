@@ -82,6 +82,29 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    string s; cin >> s;
+    ll res = 0; 
+    int n  = s.size() ;
+    
+    vector<int> suff(26,0);    
+    vector<int> pref (26,0);    
+    for (int i = 0 ; i < s; i ++) {
+        char c = s[i];
+        suff[c - 'A'] ++; 
+    }
+        
 
+    for (int i = 0 ; i < n; i ++ ) { 
+        int k = s[i] - 'A'; 
+        suff[k] --;
+        
+        for (int j = 0 ; j <  26; j ++ ) { 
+            res += suff[k];
+        }
+        pref[k] ++; 
+    }  
+
+
+    cout << res; 
     return 0;
 }

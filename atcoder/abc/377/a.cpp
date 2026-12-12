@@ -82,6 +82,13 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     string s; cin >> s;
+    sort(s.begin(),s.end());
 
+    if (s == "ABC") {
+        cout << "Yes"; 
+    } else {
+        cout << "No"; 
+    }
     return 0;
 }

@@ -64,9 +64,8 @@ void initFacs() {
 }
 
  
-// w
 
-// 
+// werpow bilrww eord werw
 
 
 ll choose(ll a, ll b) {
@@ -80,8 +79,46 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int n, x;
+    cin >> n >> x;
+
+    vector<int> p(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> p[i];
+    }
+
+    vector<double> cards(n + 1, 0);
+    cards[0] = 1;
+
+    // Probability of obtaining exactly j rare cards.
+    for (int i = 0; i < n; i++) {
+        double prob = p[i] / 100.0;
+
+        for (int j = n; j >= 0; j--) {
+            cards[j] = cards[j] * (1 - prob);
+
+            if (j > 0) {
+                cards[j] += cards[j - 1] * prob;
+            }
+        }
+    }
+
+    // Expected packs needed to obtain at least i rare cards.
+    vector<double> dp(x + 1, 0);
+
+    for (int i = 1; i <= x; i++) {
+        dp[i] = 1;
+
+        for (int j = 1; j <= n; j++) {
+            dp[i] += cards[j] * dp[max(0, i - j)];
+        }
+
+        dp[i] /= (1 - cards[0]);
+    }
+
+    cout << fixed << setprecision(15) << dp[x] << '\n';
 
     return 0;
-}
+} 
+// werf iwhr

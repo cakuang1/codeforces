@@ -63,10 +63,13 @@ void initFacs() {
     }
 }
 
- 
-// w
 
-// 
+
+// maintain the minium w
+
+
+// wrdf weorsdhtis weir
+
 
 
 ll choose(ll a, ll b) {
@@ -82,6 +85,30 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int h,w,n; cin >> h >> w >> n;
+    
+    vector<int> r(n);
+    vector<int> c(n);
+    vector<int> l(n);
+    for (int i =0 ; i < n; i ++ ) {
+        cin >>  r[i] >> c[i] >> l[i]; 
+    }   
+
+
+    // segment tree problem ;
+
+    // werhweodso fusl weirh
+    for () {
+         
+    }
+
+        
+
+
+    // detmeir jwrw wrid owhriw
 
     return 0;
 }
+
+
+// wsdf wjrd wis wrwi

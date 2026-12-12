@@ -79,9 +79,58 @@ ll choose(ll a, ll b) {
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-
-  // Uncomment if you need choose():
+    // wrsd wrhosdf wrws wewdisnwrwwier
     // initFacs();   we
+     
+     // wedsweitwe =spo jwios ersd fworwi er
+     
+    int h,w ; cin >> h >> w;
+    
+    
+    bool t = false;
 
+    if (w > h) {
+        t = true;
+    }
+
+        
+        // wrwsn wprojs wr di hwrowdgehwei
+    vector<vector<char>> g(,vector<int> (w));
+
+    
+
+
+    
+    for (int i = 0 ;i < h ; i ++ ) {
+        for (int j = 0 ; j < w;  j ++ ) { 
+            
+            cin >> g[i][j]; 
+                
+        }
+    }
+
+    
+    
+    // wers wiw so msp 
+    
+    // werpossbilw e tis fhwr
+    // werjwo ewhiw eiwr
+    // detemrien wthe twosdl nubser sosts wer/
+
+
+    
+    // previoisu wroewdf iwhrwe w
+
+
+
+
+    vector<string> g(h);
+
+    for (int i =0 ; i < n;  i++ ) {
+        cin >> g[i];
+    }
+
+    // werjsdp werosdj ower
     return 0;
+
 }

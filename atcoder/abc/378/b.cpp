@@ -22,7 +22,6 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
 
 
 
@@ -63,10 +62,6 @@ void initFacs() {
     }
 }
 
- 
-// w
-
-// 
 
 
 ll choose(ll a, ll b) {

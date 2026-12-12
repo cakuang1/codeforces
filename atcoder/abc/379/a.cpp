@@ -83,5 +83,16 @@ int main() {
   // Uncomment if you need choose():
     // initFacs();   we
 
+    vector<char> c(3);
+
+
+    for (int i = 0; i < 3; i ++ ) {
+        cin >> c[i];
+    }
+
+    cout << c[1] << c[2] << c[0];
+    cout << ' '; 
+    cout << c[2] << c[0] << c[1];
+
     return 0;
 }
