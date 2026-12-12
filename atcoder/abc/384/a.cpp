@@ -91,8 +91,9 @@ int main() {
 
 
     for (int i =0 ; i < n; i ++) {
-        if (s[i] != c1) { s[i] = c2};
+        if (s[i] != c1) s[i] = c2; 
     }
+
 
     cout << s;
     return 0;

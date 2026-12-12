@@ -82,6 +82,32 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+     
+    vector<int> a(n); 
+    vector<int> b(n);
+    
 
+    for (int i = 0 ; i < n; i ++) {
+        cin >> a[i];
+    }    
+
+
+    for (int i = 0 ;i < n; i ++ ) {
+         cin >> b[i]; 
+    }
+    int k ; cin >> k;
+    vector<int> x(k);
+    vector<int> y(k);
+
+    for (int i = 0 ; i < k ; i ++) { 
+        cin >> x[i] >> y[i];
+    }
+    
+    
+     
+    /// w wmpos wrw fwsf wrowhriow ohwirw rw
+
+    // wwr wiosd fwhrow owerls wp hwiro
     return 0;
 }

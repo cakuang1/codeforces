@@ -3,85 +3,75 @@ using namespace std;
 
 using ll = long long;
 
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
-
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
-    }
-
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
-    }
-}
-
- 
-// w
-
-// 
-
-
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
-
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int h, w, p, q;
+    ll x;
+
+    cin >> h >> w >> x;
+    cin >> p >> q;
+
+    p--;
+    q--;
+
+    vector<vector<ll>> a(h, vector<ll>(w));
+
+    for (int i = 0; i < h; i++) {
+        for (int j = 0; j < w; j++) {
+            cin >> a[i][j];
+        }
+    }
+
+    using T = tuple<ll, int, int>;
+
+    priority_queue<T, vector<T>, greater<T>> pq;
+
+    vector<vector<bool>> vis(h, vector<bool>(w, false));
+
+    int dr[] = {1, -1, 0, 0};
+    int dc[] = {0, 0, 1, -1};
+
+    // Insert all undiscovered neighbors into the heap.
+    auto expand = [&](int r, int c) {
+        for (int k = 0; k < 4; k++) {
+            int nr = r + dr[k];
+            int nc = c + dc[k];
+
+            if (nr < 0 || nr >= h || nc < 0 || nc >= w)
+                continue;
+
+            if (vis[nr][nc]) continue;
+
+            vis[nr][nc] = true;
+            pq.push({a[nr][nc], nr, nc});
+        }
+    };
+
+    ll strength = a[p][q];
+
+    vis[p][q] = true;
+    expand(p, q);
+
+    while (!pq.empty()) {
+        auto [s, r, c] = pq.top();
+        pq.pop();
+
+        // Cannot absorb even the weakest neighbor.
+        if (s > (strength - 1) / x) break;
+
+        strength += s;
+
+        expand(r, c);
+    }
+
+    cout << strength << '\n';
 
     return 0;
 }
+
+
+ 
+
+// greupwe
