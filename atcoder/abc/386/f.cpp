@@ -82,6 +82,42 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int k; cin >> k;
+    string s,t; cin >> s >> t;
+    
+    int n = s.size(); 
+    int m = t.size();
+    
+    // fursthest match
+    if (abs(n - m) > k) {
+        cout << "No";
 
+        return 0; 
+    }
+
+
+    if (n == m) {
+        int diff = 0;
+        
+        for (int i = 0 ; i < n; i ++ ) {
+            if (s[i] != t[i]) { 
+                diff ++; 
+            }
+        } 
+        
+        if (diff > k) {
+            cout << "No";
+        } else {
+            cout << "Yes";
+        }
+
+        return 0; 
+    }
+    
+
+
+    // we slf wnwisinis s inweiw wer
+    
+    // change westhsi nst
     return 0;
-}
+}  

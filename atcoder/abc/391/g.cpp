@@ -62,12 +62,26 @@ void initFacs() {
         facInvs[i - 1] = mul(facInvs[i], i);
     }
 }
-
  
-// w
+// size of the string
 
-// 
+// current lcs 
 
+// is this it 
+// how diffent rtainstiosn wr
+
+
+
+// dp[][]  
+
+// werhewsdf wriw wsinsinf wirowhwer
+
+// we2u7we rwposbls in wer
+
+
+
+// cosntruf wersigng wlf fsl ng M w
+/ wrw
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;

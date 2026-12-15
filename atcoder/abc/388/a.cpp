@@ -82,6 +82,9 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    string s;
+    cin >> s;
+    
+    cout << s[0] << "UPC";     
     return 0;
 }

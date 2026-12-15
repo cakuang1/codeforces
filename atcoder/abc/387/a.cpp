@@ -82,6 +82,7 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    int a,b; cin >> a >> b;
+    cout << (a + b) * (a + b);
     return 0;
 }

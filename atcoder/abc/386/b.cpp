@@ -81,7 +81,18 @@ int main() {
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
-    // initFacs();   we
-
+    // initFac s();   we
+    string s;;
+    cin >>s;
+    int n = s.size();
+    int count = 0; 
+    for (int i = 0 ; i < n - 1; i ++ ) {
+        if (s[i] == '0' && s[i + 1] == '0') {
+            count ++;
+            i ++;
+        }
+    }
+    
+    cout << n  - count; 
     return 0;
 }

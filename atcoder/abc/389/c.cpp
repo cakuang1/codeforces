@@ -82,6 +82,17 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    int q;
+    while ( q -- ) {
+        int t; cin >> t;
+    
+        if (t == 1) {
+            
+        } else if (t == 2) {
+            
+        } else {
+            
+        }  
+    }
     return 0;
 }

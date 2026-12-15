@@ -103,11 +103,9 @@ int main() {
     for (int i = 0 ; i < k ; i ++) { 
         cin >> x[i] >> y[i];
     }
-    
-    
-     
-    /// w wmpos wrw fwsf wrowhriow ohwirw rw
 
-    // wwr wiosd fwhrow owerls wp hwiro
+
+    
+        
     return 0;
 }

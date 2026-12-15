@@ -22,10 +22,13 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
 
 
+// weresd is a iwmesd oebew rw
+// ewaelris s slslvi dfoboem
 
+
+// we
 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.

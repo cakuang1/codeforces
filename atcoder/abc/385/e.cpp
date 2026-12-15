@@ -63,12 +63,7 @@ void initFacs() {
     }
 }
 
- 
-// w
-
-// 
-
-
+// we orw
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
 
@@ -76,12 +71,28 @@ ll choose(ll a, ll b) {
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
 
+
+// wwr ewsd wwi nsigs wms weosh ws weorwhiw
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+    int n; cin >> n;
+    
+    
+    // ewwh sdfwe wesl worwkr
+    
+    // evne wrcgouapr hwr
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    vector<int> g(n + 1);
+
+
+    for (int i = 0 ; i < n - 1; i ++ ){
+        int a ,b ; cin >> a >> b;
+    
+        // werhowwerih
+    }
+    
+    // whats fsrash werwer
 
     return 0;
 }

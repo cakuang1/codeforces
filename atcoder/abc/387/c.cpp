@@ -3,85 +3,58 @@ using namespace std;
 
 using ll = long long;
 
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
+ll pw[10][19];
 
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
+ll countSnake(ll X) {
+    if (X < 10) return 0;
 
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
+    string s = to_string(X);
+    int n = s.size();
+    int first = s[0] - '0';
 
+    ll ans = 0;
 
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
+    // Case A: Shorter numbers
+    for (int len = 2; len < n; len++) {
+        for (int d = 1; d <= 9; d++) {
+            ans += pw[d][len - 1];
+        }
     }
 
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
+    // Case B: Same length, smaller first digit
+    for (int d = 1; d < first; d++) {
+        ans += pw[d][n - 1];
     }
-}
 
- 
-// w
+    // Case C: Same length, same first digit
+    for (int i = 1; i < n; i++) {
+        int digit = s[i] - '0';
+        int remaining = n - i - 1;
 
-// 
+        ans += min(first, digit) * pw[first][remaining];
 
+        // Cannot continue matching X's prefix
+        if (digit >= first) {
+            return ans;
+        }
+    }
 
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
+    // X itself is a Snake number
+    return ans + 1;
 }
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+    ll L, R;
+    cin >> L >> R;
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    // Precompute integer powers
+    for (int d = 1; d <= 9; d++) {
+        pw[d][0] = 1;
 
-    return 0;
+        for (int k = 1; k <= 18; k++) {
+            pw[d][k] = pw[d][k - 1] * d;
+        }
+    }
+
+    cout << countSnake(R) - countSnake(L - 1) << '\n';
 }

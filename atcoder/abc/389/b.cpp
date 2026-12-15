@@ -82,6 +82,15 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    ll total = 2;
+    ll start = 2;
+    ll x ; cin >> x;
+    while (start != x ) {
+        total ++;
+        start *= total; 
+    }
 
+
+    cout << total;
     return 0;
 }

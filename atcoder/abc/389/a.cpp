@@ -82,6 +82,10 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    string s;
+    cin >> s;
+    
 
+    cout <<  (s[0] - '0') * (s[2] - '0'); 
     return 0;
 }

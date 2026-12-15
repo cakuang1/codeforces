@@ -80,8 +80,20 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
 
-    return 0;
+    int n;cin >> n;
+     vector<int> h(n);
+
+     for (int i = 0 ; i < n; i ++) {
+        cin >> h[i]; 
+     }
+      
+    
+     map<int,vector<int>> m;
+     
+
+     for () {
+         
+     }
+      return 0;
 }

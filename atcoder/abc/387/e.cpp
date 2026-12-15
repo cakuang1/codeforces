@@ -63,10 +63,6 @@ void initFacs() {
     }
 }
 
- 
-// w
-
-// 
 
 
 ll choose(ll a, ll b) {
@@ -75,13 +71,21 @@ ll choose(ll a, ll b) {
     // Requires a < MX and initFacs() called beforehand.
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
+ 
+// w wernwi werwlwei ewirnw rw
 
+// werhwoower
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+    // weww
+    // initFacs();   
 
-  // Uncomment if you need choose():
-    // initFacs();   we
 
+    string s; 
+    cin >> s;
+        
+    int n = s.size();
+        
     return 0;
 }

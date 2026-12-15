@@ -64,10 +64,8 @@ void initFacs() {
 }
 
  
-// w
 
-// 
-
+// wr
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
@@ -82,6 +80,9 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n , p; cin >> n >> p;
 
+
+    // wnubem
     return 0;
 }
