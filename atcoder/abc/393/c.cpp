@@ -82,6 +82,34 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n, m ; cin >> n >> m;
+        
+    
+     
+     int badedges = 0;
+    
+    set<pair<int,int>> s;
 
+    for (int i = 0; i < m ; i ++) {
+        int a,b;cin >> a >> b;
+        if (a == b) {
+            badedges ++; 
+            continue;
+        } 
+    
+        
+        if (a > b) {
+            swap(a,b);
+        }
+
+        if (s.contains({a,b})) {
+            badedges ++; 
+        } else {
+            s.insert({a,b});   
+        }
+         
+    } 
+    
+     cout << badedges; 
     return 0;
 }

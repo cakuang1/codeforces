@@ -82,6 +82,22 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int n ,m; cin >> n >> m;
+        vector<int> seen(n + 1, 0);
+    int c = 0; 
+      for (int i = 0 ; i < m; i ++) {
+         int a; cin >> a;
+        seen[a] = 1; 
+    
+        c ++;
+    }
 
+
+        cout << n - c << endl;
+        for (int i = 1 ; i <= n ; i ++ ) {
+             if (!seen[i]) {
+                cout << i << ' ';
+             }
+        }
     return 0;
 }

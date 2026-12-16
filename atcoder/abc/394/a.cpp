@@ -81,7 +81,22 @@ int main() {
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
-    // initFacs();   we
+    // initFacs();  
 
+
+    string s;
+    
+    cin >> s; 
+    int c = 0;
+
+
+    for (char x : s) {
+        if (x == '2') {
+            c ++;
+        }
+    }
+
+
+    cout << string(c,'2'); 
     return 0;
 }

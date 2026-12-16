@@ -82,6 +82,21 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n ; cin >> n;
+    
+    vector<pair<int,string>> s(n); 
+    for (int i = 0 ; i < n;i ++ ) {
+        cin >> s[i].second; 
+        s[i].first = s[i].second.size();
+    }
 
+    sort(s.begin(),s.end());
+    string res;
+    
+    for (int i = 0 ; i < n; i ++ ) {
+        res += s[i].second;
+    }
+
+    cout << res; 
     return 0;
 }

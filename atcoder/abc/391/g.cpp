@@ -22,8 +22,15 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
 
+// werosm wrhwo wtso fahssf nssnf wrw jws ewlrsi nssf nsdi shis posfion r
+
+
+
+// trask sslads ins wrwfnsofn worsof ewrl wgn ww
+
+
+// werwhow mat stsser
 
 
 
@@ -68,20 +75,23 @@ void initFacs() {
 // current lcs 
 
 // is this it 
-// how diffent rtainstiosn wr
 
 
+// buyikdl we a stins 
+
+// weew wr
+
+// dp w[we]
 
 // dp[][]  
 
-// werhewsdf wriw wsinsinf wirowhwer
-
-// we2u7we rwposbls in wer
 
 
 
-// cosntruf wersigng wlf fsl ng M w
-/ wrw
+// build the string
+
+
+
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;

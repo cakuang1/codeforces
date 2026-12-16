@@ -66,8 +66,12 @@ void initFacs() {
  
 // w
 
-// 
 
+//w rnewusmf rwlsf wrwn wos iwnrw
+
+
+// wewwsfmrw lssp fmwisf om
+// 
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
@@ -82,6 +86,22 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n;
+    cin >> n;
+    
+    
+    // wwrwosf wirwo
 
+    vector<vector<char>> g(n + 1 ,vector<char> (n + 1));
+
+    for (int i = 1; i <= n; i ++) {
+
+        for (int  j = 1 ; j <= n ; j ++) { 
+            cin >> g[i][j]; 
+        }
+    }
+    
+    
+    /
     return 0;
 }

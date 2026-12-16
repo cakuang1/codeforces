@@ -63,11 +63,10 @@ void initFacs() {
     }
 }
 
- 
-// w
 
-// 
+// wrmwi nwi ens vlau wer
 
+// wein xc isfs w
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
@@ -82,6 +81,14 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n,q ; cin >> n >> q;
 
+    //w ron ssos elsfsmats oX i
+    // isntss oidn wersfu sburs nidnwr
+    
+    // find th wermsix nweirw wer
+     
+    //twhidf wersd wer
+    // wrwlgn N wer
     return 0;
 }

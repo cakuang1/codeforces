@@ -63,11 +63,6 @@ void initFacs() {
     }
 }
 
- 
-// w
-
-// 
-
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
@@ -80,8 +75,19 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+      // initFacs();   we
+    
+      
+    int n; cin >> n;
+    
+    vector<int> s(n);
+
+    for (int i = 0  ; i < n; i ++ ) {
+         cin >> s[i];
+    }
+
+    sort(s.begin(),s.end());
+
 
     return 0;
 }

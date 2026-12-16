@@ -82,6 +82,41 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+    vector<vector <int>> g(n + 1);
 
+    for (int i= 0 ; i < n - 1; i ++ ) { 
+        int a,b; cin >> a >> b;
+        g[a].push_back(b); 
+        g[b].push_back(a); 
+
+    }
+
+
+
+    
+
+    
+         
+    
     return 0;
 }
+
+
+//
+// wrws fhworsod wimwirns 
+
+
+
+
+// fix ewsd w
+
+// root 
+
+
+// leaf nodes
+
+
+//westuv ew ish wer
+
+// laefwrnos wer

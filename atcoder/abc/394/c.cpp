@@ -82,6 +82,20 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    string s; cin >> s;
+     
 
+    int n = s.size();
+
+
+    for (int i = 1; i < n; i ++) {
+        if (s[i] == 'A' && s[i - 1] == 'W') {
+             s[i] = 'C';
+             s[i - 1] = 'A';
+    }
+    }
+
+
+    cout << s;
     return 0;
 }
