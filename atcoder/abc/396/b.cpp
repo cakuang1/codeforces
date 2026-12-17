@@ -82,6 +82,21 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int q;
+    cin >> q;
+     stack<int> s; 
+    while (q -- ) {
+        int t; cin >> t;
 
+        if ( t == 1) {
+            int x; cin >> x; 
+            s.push(x);
+        } else {
+            cout << s.top();
+
+            s.pop();
+
+        }
+    }
     return 0;
 }

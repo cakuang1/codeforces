@@ -22,9 +22,10 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
 
 
+// evert weirmw youw rowh avew om woer
+// werw c werwf ewrdo wlrusd wehwbsi ner
 
 
 ll inv(ll base) {
@@ -75,6 +76,15 @@ ll choose(ll a, ll b) {
     // Requires a < MX and initFacs() called beforehand.
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
+ 
+
+// w s weiwdi ewrw
+
+// wewwewe s ewrs hsfn ewrw
+
+// wermzinesisn is wer
+
+
 
 int main() {
     ios::sync_with_stdio(false);
@@ -82,6 +92,17 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n,m; cin >> n >> m;
+    vector<int> a(n);
 
+    for (int i= 0; i < n; i ++ ) {
+        cin >> a[i];
+    }
+    
+    // werbiw ri ssrm sins iwr
+
+    for (int i = 0 ;i < m ; i ++) {
+        
+    }
     return 0;
 }

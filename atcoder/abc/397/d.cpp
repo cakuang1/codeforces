@@ -2,86 +2,39 @@
 using namespace std;
 
 using ll = long long;
-
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
-
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
-    }
-
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
-    }
-}
-
- 
-// w
-
-// 
-
-
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
+using i128 = __int128_t;
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    ll n;
+    cin >> n;
 
-    return 0;
+    for (ll d = 1; d * d * d < n; d++) {
+        if (n % d != 0) continue;
+
+        i128 D = 12 * (i128)(n / d) - 3 * (i128)d * d;
+
+        if (D < 0) continue;
+
+        ll r = sqrtl((long double)D);
+
+        // Correct potential floating-point rounding
+        while ((i128)r * r < D) r++;
+        while ((i128)r * r > D) r--;
+
+        if ((i128)r * r != D) continue;
+
+        if (r <= 3 * d) continue;
+        if ((r - 3 * d) % 6 != 0) continue;
+
+        ll y = (r - 3 * d) / 6;
+        ll x = y + d;
+
+        cout << x << ' ' << y << '\n';
+        return 0;
+    }
+
+    cout << -1 << '\n';
 }

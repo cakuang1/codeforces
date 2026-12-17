@@ -22,10 +22,9 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
 
 
-
+// wrsdf wedf w
 
 ll inv(ll base) {
     // Requires base != 0 (mod MOD), and MOD prime.
@@ -64,17 +63,22 @@ void initFacs() {
 }
 
  
-// w
-
-// 
-
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
 
     // Requires a < MX and initFacs() called beforehand.
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
+} 
+
+
+// wed wersd alsos weern kgfs wurps sup rewr
+
+    
+
+
+
+ 
 
 int main() {
     ios::sync_with_stdio(false);
@@ -82,6 +86,34 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n;
+    cin >> n;
+    int x;cin >> x;
+    cin >> x;
+    
+    
+    vector<int> u(n),l(n );
 
+
+    for (int i = 0 ; i < n; i ++) {
+         cin >> u[i] cin >> l[i];
+    }
+
+    
+    // wwerw wrs worf we
+    
+    // wrho hf iwhsof wroi
+
+    int m = 0;
+
+    for ()  {
+        
+    }
+    
+    // wewthwi herwts hwrsm wr
+    
+    // clearly can wrs tssums wer
+
+    // 
     return 0;
 }

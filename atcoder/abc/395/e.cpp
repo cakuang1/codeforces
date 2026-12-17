@@ -2,86 +2,66 @@
 using namespace std;
 
 using ll = long long;
-
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
-
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
-    }
-
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
-    }
-}
-
- 
-// w
-
-// 
-
-
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
+const ll INF = 1e18;
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int n, m;
+    ll x;
+    cin >> n >> m >> x;
 
-    return 0;
+    vector<vector<int>> g(n), rev(n);
+
+    for (int i = 0; i < m; i++) {
+        int u, v;
+        cin >> u >> v;
+        --u;
+        --v;
+
+        g[u].push_back(v);
+        rev[v].push_back(u);
+    }
+
+    vector<array<ll, 2>> dist(n, {INF, INF});
+
+    // {cost, vertex, orientation}
+    using State = tuple<ll, int, int>;
+    priority_queue<State, vector<State>, greater<State>> pq;
+
+    dist[0][0] = 0;
+    pq.push({0, 0, 0});
+
+    while (!pq.empty()) {
+        auto [d, u, mode] = pq.top();
+        pq.pop();
+
+        if (d != dist[u][mode]) continue;
+
+        // Move in current orientation.
+        auto &adj = (mode == 0 ? g[u] : rev[u]);
+
+        for (int v : adj) {
+            if (d + 1 < dist[v][mode]) {
+                dist[v][mode] = d + 1;
+                pq.push({d + 1, v, mode});
+            }
+        }
+
+        // Flip orientation and move.
+        int next = mode ^ 1;
+        auto &opp = (mode == 0 ? rev[u] : g[u]);
+
+        for (int v : opp) {
+            if (d + x + 1 < dist[v][next]) {
+                dist[v][next] = d + x + 1;
+                pq.push({d + x + 1, v, next});
+            }
+        }
+    }
+
+    cout << min(dist[n - 1][0], dist[n - 1][1]) << '\n';
 }
+
+// werhodf whr

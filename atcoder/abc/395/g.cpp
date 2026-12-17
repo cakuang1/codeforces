@@ -1,87 +1,132 @@
-#include <bits/stdc++.h>
 using namespace std;
 
 using ll = long long;
-
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
-
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
-    }
-
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
-    }
-}
-
- 
-// w
-
-// 
-
-
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
+const ll INF = 1e18;
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int n, k;
+    cin >> n >> k;
 
-    return 0;
+    vector<vector<ll>> dist(n, vector<ll>(n));
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            cin >> dist[i][j];
+        }
+    }
+
+    // All-pairs shortest paths.
+    for (int p = 0; p < n; p++) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                dist[i][j] = min(
+                    dist[i][j],
+                    dist[i][p] + dist[p][j]
+                );
+            }
+        }
+    }
+
+    int m = 1 << k;
+
+    vector<vector<ll>> dp(2 * m, vector<ll>(n, INF));
+    vector<vector<ll>> ans(n, vector<ll>(n));
+
+    // Extend the tree to every possible attachment vertex.
+    auto extend = [&](int mask) {
+        for (int u = 0; u < n; u++) {
+            for (int v = 0; v < n; v++) {
+                dp[mask][v] = min(
+                    dp[mask][v],
+                    dp[mask][u] + dist[u][v]
+                );
+            }
+        }
+    };
+
+    // Initialize the fixed terminals.
+    for (int i = 0; i < k; i++) {
+        dp[1 << i] = dist[i];
+    }
+
+    // Precompute DP for the first K terminals.
+    for (int mask = 1; mask < m; mask++) {
+        for (int sub = (mask - 1) & mask;
+             sub > 0;
+             sub = (sub - 1) & mask) {
+
+            int other = mask ^ sub;
+
+            for (int v = 0; v < n; v++) {
+                dp[mask][v] = min(
+                    dp[mask][v],
+                    dp[sub][v] + dp[other][v]
+                );
+            }
+        }
+
+        extend(mask);
+    }
+
+    // Add one extra terminal s.
+    for (int s = k; s < n; s++) {
+
+        // Reset only states containing the extra terminal.
+        for (int mask = m; mask < 2 * m; mask++) {
+            fill(dp[mask].begin(), dp[mask].end(), INF);
+        }
+
+        // The extra bit represents terminal s.
+        dp[m] = dist[s];
+
+        for (int mask = 1; mask < m; mask++) {
+
+            int cur = mask | m;
+
+            // One subset excludes s.
+            // The other subset includes s.
+            for (int sub = mask;
+                 sub > 0;
+                 sub = (sub - 1) & mask) {
+
+                int other = cur ^ sub;
+
+                for (int v = 0; v < n; v++) {
+                    dp[cur][v] = min(
+                        dp[cur][v],
+                        dp[sub][v] + dp[other][v]
+                    );
+                }
+            }
+
+            extend(cur);
+        }
+
+        // The attachment vertex represents terminal t.
+        for (int t = k; t < n; t++) {
+            ans[s][t] = dp[2 * m - 1][t];
+        }
+    }
+
+    int q;
+    cin >> q;
+
+    while (q--) {
+        int s, t;
+        cin >> s >> t;
+        --s;
+        --t;
+
+        cout << ans[s][t] << '\n';
+    }
 }
+
+ 
+// wr wi si wo fwiin mfo ns. sh pwerw
+
+
+// w3 wwismd s nwor wr
+// wesdf iwr

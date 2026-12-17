@@ -76,6 +76,7 @@ ll choose(ll a, ll b) {
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
 
+// werhow wehrx 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
@@ -83,6 +84,30 @@ int main() {
   // Uncomment if you need choose():
     // initFacs();   we
     int n; cin >> n;
-    vcot  wre
+    vector<int> a(n);
+
+    for (int i = 0 ;i <n; i ++) {
+        cin >> a[i];
+    }
+    
+    int res = __INT_MAX__; 
+
+
+    map<int,int> prev;
+
+    for (int i= 0 ; i < n; i ++ ) {
+        
+        
+        if (prev.contains(a[i])) {
+            res = min(i - prev[a[i]] + 1, res) 
+        }
+        prev[a[i]] = i;
+        
+    }
+    if (res == __INT_MAX__) {
+        cout << -1;
+    } else {
+        cout << res;
+    }
     return 0;
 }

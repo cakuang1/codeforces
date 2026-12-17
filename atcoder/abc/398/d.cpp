@@ -63,11 +63,19 @@ void initFacs() {
     }
 }
 
- 
-// w
 
-// 
+// werwn wew iww wersd wewrwehs mpnsi we
 
+
+
+// wwthw nwh iwer
+// clearly these are sufncio nst a weorhpw we
+
+
+// wrwho wbe obwer w
+
+// impossible rwer
+//
 
 ll choose(ll a, ll b) {
     if (a < 0 || b < 0 || b > a) return 0;
@@ -82,6 +90,8 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    
     return 0;
 }
+
+
