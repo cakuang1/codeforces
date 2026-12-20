@@ -92,12 +92,8 @@ int main() {
     }
 
 
-    // w wers s wes s wer=sd finwer
-    // werhosd wri wrps ps abweormw
-    / w
 
-    
-     
+
     
     // weamd iwrsd fwers eso
     vector<vector<double>> dp() 

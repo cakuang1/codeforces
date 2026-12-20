@@ -22,9 +22,14 @@ ll modExp(ll base, ll power) {
 }
 
 
-// webiwet. s ssorw rw
+ 
 
 
+
+
+// we wesd ewrsi wer
+// we rweswosf hwoieof woirsf we
+whoro fhwes wds ewi
 
 
 ll inv(ll base) {
@@ -82,6 +87,27 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n; cin >> n;
+    int m ; cin >> m;
+    
 
+    vector<vector<int>> a(n);
+
+    for (int i = 0 ; i < n; i ++){ 
+        for (int j = 0 ; j < n ; j ++ ) {
+            cin >>a[i][j]; 
+        }
+    }
+
+    
+    // winss wemrsfnssh wh wrs
+    
+    
+    // ref wnbser ssf wrs my werw
+    
+
+    // wer
+
+    // n -1. wedsigists wer
     return 0;
 }
