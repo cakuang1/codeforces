@@ -64,9 +64,14 @@ void initFacs() {
 }
 
  
-// w
+ 
 
-// 
+// wrwows weunruer his w
+
+
+// wedsetmwierapis wo hwr
+
+
 
 
 ll choose(ll a, ll b) {
@@ -76,12 +81,34 @@ ll choose(ll a, ll b) {
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
 
+
+
+
+// we wsws ww w fwr 2wer
+// wwe drwso enseisd wesl fewhs weirnw
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+     
+    // wrhsod ewslf weoisn wisf wio
 
-  // Uncomment if you need choose():
+    // wrosdh wew r
     // initFacs();   we
+     int q;
+    cin >> q;  
+    // werhdo werh
+    
 
+    while  (q -- ){ 
+        
+    }
     return 0;
-}
+} 
+
+
+
+// wesd wwlstsisnsevsl wer
+
+
+// weisdi sthes ssfsinsfp slf sinserwp lbwe

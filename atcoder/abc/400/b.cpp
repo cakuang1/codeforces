@@ -82,6 +82,27 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n;
+    bool l = false; 
+    int res = 0;
+    while (n --) {
+         string s; cin >> s;
+         if (s == "Login") {
+            if (l == false) {
+                l = !l; 
+            }
+         }  else if (s == "Logout") {
+            if (l == true) { 
+                l = !l; 
+            }
+         } else if (s == "Prviate") {
+            if (!l) {
+                res ++;
+            } 
+         } 
+    }
+
+    cout << res; 
 
     return 0;
 }

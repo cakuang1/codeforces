@@ -76,12 +76,22 @@ ll choose(ll a, ll b) {
     return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
 }
 
+
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int a;cin >> a;
+    
 
+    if (a % 400 != 0) {
+
+    cout << -1;
+    } else {
+        cout << 400/a;
+    }
     return 0;
 }

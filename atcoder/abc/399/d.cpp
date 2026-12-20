@@ -1,87 +1,71 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-using ll = long long;
-
-const int MOD = 1000000007;
-const int MOD2 = 998244353;
-const ll INF = 1'000'000'000'000'000'000LL;
-const int MX = 1000001; // Valid factorial indices: 0 ... MX-1
-
-ll modExp(ll base, ll power) {
-    base %= MOD;
-    if (base < 0) base += MOD;
-
-    ll result = 1;
-    while (power > 0) {
-        if (power & 1) result = result * base % MOD;
-        base = base * base % MOD;
-        power >>= 1;
-    }
-    return result;
-}
-
-
-// webiwet. s ssorw rw
-
-
-
-
-ll inv(ll base) {
-    // Requires base != 0 (mod MOD), and MOD prime.
-    return modExp(base, MOD - 2);
-}
-
-// These helpers assume 0 <= A, B < MOD.
-ll mul(ll A, ll B) {
-    return A * B % MOD;
-}
-
-ll add(ll A, ll B) {
-    return (A + B) % MOD;
-}
-
-ll sub(ll A, ll B) {
-    return (A - B + MOD) % MOD;
-}
-
-ll dvd(ll A, ll B) {
-    return mul(A, inv(B));
-}
-
-ll facs[MX], facInvs[MX];
-
-void initFacs() {
-    facs[0] = 1;
-    for (int i = 1; i < MX; ++i) {
-        facs[i] = mul(facs[i - 1], i);
-    }
-
-    facInvs[MX - 1] = inv(facs[MX - 1]);
-    for (int i = MX - 1; i >= 1; --i) {
-        facInvs[i - 1] = mul(facInvs[i], i);
-    }
-}
-
- 
-// w
-
-// 
-
-
-ll choose(ll a, ll b) {
-    if (a < 0 || b < 0 || b > a) return 0;
-
-    // Requires a < MX and initFacs() called beforehand.
-    return mul(facs[a], mul(facInvs[b], facInvs[a - b]));
-}
+const int INF = 1e9;
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    int h, w;
+    cin >> h >> w;
 
-    return 0;
+    vector<string> s(h);
+    for (auto &row : s) cin >> row;
+
+    int a, b, c, d;
+    cin >> a >> b >> c >> d;
+
+    a--; b--; c--; d--;
+
+    vector<vector<int>> dist(h, vector<int>(w, INF));
+
+    deque<pair<int, int>> dq;
+
+    dist[a][b] = 0;
+    dq.push_front({a, b});
+
+    int dr[] = {-1, 1, 0, 0};
+    int dc[] = {0, 0, -1, 1};
+
+    auto valid = [&](int r, int c) {
+        return r >= 0 && r < h &&
+               c >= 0 && c < w;
+    };
+
+    while (!dq.empty()) {
+        auto [r, col] = dq.front();
+        dq.pop_front();
+
+        int cur = dist[r][col];
+
+        for (int k = 0; k < 4; k++) {
+
+            // Walk: cost 0
+            int nr = r + dr[k];
+            int nc = col + dc[k];
+
+            if (valid(nr, nc) && s[nr][nc] == '.') {
+                if (dist[nr][nc] > cur) {
+                    dist[nr][nc] = cur;
+                    dq.push_front({nr, nc});
+                }
+            }
+
+            // Kick: cost 1
+            for (int step = 1; step <= 2; step++) {
+                nr = r + dr[k] * step;
+                nc = col + dc[k] * step;
+
+                if (!valid(nr, nc)) continue;
+
+                if (dist[nr][nc] > cur + 1) {
+                    dist[nr][nc] = cur + 1;
+                    dq.push_back({nr, nc});
+                }
+            }
+        }
+    }
+
+    cout << dist[c][d] << '\n';
 }

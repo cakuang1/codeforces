@@ -82,6 +82,47 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    int n;
+    cin >> n;
+    int x; cin >> x;
+    
+    vector<int> s(n),c(n), p(n);
+    for (int i =0 ; i <  n; i ++ ) {
+        cin >> s[i] >> c[i] >> p[i];
+    }
 
+
+    // w wers s wes s wer=sd finwer
+    // werhosd wri wrps ps abweormw
+    / w
+
+    
+     
+    
+    // weamd iwrsd fwers eso
+    vector<vector<double>> dp() 
+    
+    // wersils whsof wsf wosh iwr
+        
+    // dp[used][spent]
+
+    
+    // c chance
+
+    // given you spent  wod hewirw
+    
+    // define dp[x] maximum wewexp esdf savew wfowthis wer we
+    
+    // w rsww sf owerw
+    
+    // whatwrwte maxim weirsxp eis faluv rw
+    
+    // dp is what
+    
+    // wewrwsd weisdf sismp fostd pd werwpl bomwer
+    
+    
+    
+    
     return 0;
 }

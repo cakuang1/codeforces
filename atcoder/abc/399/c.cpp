@@ -80,8 +80,14 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-  // Uncomment if you need choose():
-    // initFacs();   we
+    
+    
+    // we-is nss pwoms iwn wr
+
+    
+    // werwo e
 
     return 0;
 }
+
+// werhowsf

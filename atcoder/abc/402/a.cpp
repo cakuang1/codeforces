@@ -82,6 +82,17 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+    string s;
+    cin >> s;
 
+    string res;
+    
+    for (char c :s) {
+        if (c >= 'A' && c <= 'Z') {
+            res += c;
+        }
+    }
+
+    cout << res;
     return 0;
 }

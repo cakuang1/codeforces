@@ -82,6 +82,12 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
-
+    int s; cin >> s;
+    if (s >= 200 && s <= 299) {
+        cout << "Success";
+    } else {
+         cout << "Failure"; 
+    }
+    
     return 0;
 }

@@ -82,6 +82,22 @@ int main() {
 
   // Uncomment if you need choose():
     // initFacs();   we
+     int q; cin >>q;
+    
+     // wewtowwosd wsd weosiwers wer
+     // gvwen iwsi ewosd fwirsd fowrmwnsi we
+     deque<int> dq;     
+     while  (q --) {
+        
+        int t ; cin >> t;
 
+        if (t == 1) {
+            int x; cin >> x;
+            dq.push_front(x);
+        } else {
+            cout << dq.front();
+            dq.pop_front();
+        }
+     }
     return 0;
 }
