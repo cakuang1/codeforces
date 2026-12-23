@@ -36,6 +36,3 @@ int main() {
         cout << min(L, R) << '\n';
     }
 }
- 
-// ewocm wmro elrsdif jes wer
-/ wwhwio sde iwrwe 
